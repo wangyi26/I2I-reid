@@ -1,0 +1,1362 @@
+2025-10-23 13:26:54 transreid INFO: Saving model in the path :./log/market1501/tinyvit_5m
+2025-10-23 13:26:54 transreid INFO: Loaded configuration file configs/market/tinyvit_5m.yml
+2025-10-23 13:26:54 transreid INFO: Running with config:
+DATALOADER:
+  NUM_INSTANCE: 4
+  NUM_WORKERS: 8
+  REMOVE_TAIL: 0
+  SAMPLER: softmax_triplet
+DATASETS:
+  NAMES: market1501
+  ROOT_DIR: data/
+  ROOT_TRAIN_DIR: ../data
+  ROOT_VAL_DIR: ../data
+INPUT:
+  PADDING: 10
+  PIXEL_MEAN: [0.5, 0.5, 0.5]
+  PIXEL_STD: [0.5, 0.5, 0.5]
+  PROB: 0.5
+  RE_PROB: 0.5
+  SIZE_TEST: [256, 128]
+  SIZE_TRAIN: [256, 128]
+MODEL:
+  ATT_DROP_RATE: 0.0
+  COS_LAYER: False
+  DEVICE: cuda
+  DEVICE_ID: 1
+  DEVIDE_LENGTH: 4
+  DIST_TRAIN: False
+  DROPOUT_RATE: 0.0
+  DROP_OUT: 0.0
+  DROP_PATH: 0.1
+  FEAT_DIM: 512
+  GEM_POOLING: False
+  ID_LOSS_TYPE: softmax
+  ID_LOSS_WEIGHT: 1.0
+  IF_LABELSMOOTH: off
+  IF_WITH_CENTER: no
+  JPM: False
+  LAST_STRIDE: 1
+  METRIC_LOSS_TYPE: triplet
+  NAME: transformer
+  NECK: bnneck
+  NO_MARGIN: True
+  PRETRAIN_CHOICE: self
+  PRETRAIN_HW_RATIO: 2
+  PRETRAIN_PATH: ./pretrained/lupsub_csm_kd_tinyvit_5m.pth
+  REDUCE_FEAT_DIM: False
+  RE_ARRANGE: True
+  SEMANTIC_WEIGHT: 0.2
+  SHIFT_NUM: 5
+  SHUFFLE_GROUP: 2
+  SIE_CAMERA: False
+  SIE_COE: 3.0
+  SIE_VIEW: False
+  STEM_CONV: False
+  STRIDE_SIZE: [16, 16]
+  TRANSFORMER_TYPE: tinyvit_5m
+  TRIPLET_LOSS_WEIGHT: 1.0
+OUTPUT_DIR: ./log/market1501/tinyvit_5m
+SOLVER:
+  BASE_LR: 0.0002
+  BIAS_LR_FACTOR: 2
+  CENTER_LOSS_WEIGHT: 0.0005
+  CENTER_LR: 0.5
+  CHECKPOINT_PERIOD: 120
+  COSINE_MARGIN: 0.5
+  COSINE_SCALE: 30
+  EVAL_PERIOD: 10
+  GAMMA: 0.1
+  IMS_PER_BATCH: 64
+  LARGE_FC_LR: False
+  LOG_PERIOD: 20
+  MARGIN: 0.3
+  MAX_EPOCHS: 120
+  MOMENTUM: 0.9
+  OPTIMIZER_NAME: AdamW
+  SEED: 1234
+  STEPS: (40, 70)
+  TRP_L2: False
+  WARMUP_EPOCHS: 20
+  WARMUP_FACTOR: 0.01
+  WARMUP_METHOD: cosine
+  WEIGHT_DECAY: 0.0001
+  WEIGHT_DECAY_BIAS: 0.0001
+TEST:
+  DIST_MAT: dist_mat.npy
+  EVAL: True
+  FEAT_NORM: yes
+  IMS_PER_BATCH: 256
+  NECK_FEAT: before
+  RE_RANKING: False
+  WEIGHT: 
+2025-10-23 13:26:55 transreid.check INFO: Dataset statistics:
+2025-10-23 13:26:55 transreid.check INFO:   ----------------------------------------
+2025-10-23 13:26:55 transreid.check INFO:   subset   | # ids | # images | # cameras
+2025-10-23 13:26:55 transreid.check INFO:   ----------------------------------------
+2025-10-23 13:26:55 transreid.check INFO:   train    |   751 |    12936 |         6
+2025-10-23 13:26:55 transreid.check INFO:   query    |   750 |     3368 |         6
+2025-10-23 13:26:55 transreid.check INFO:   gallery  |   751 |    15913 |         6
+2025-10-23 13:26:55 transreid.check INFO:   ----------------------------------------
+2025-10-23 13:27:00 transreid INFO: ===========using cosine learning rate=======
+2025-10-23 13:27:00 transreid.train INFO: start training
+2025-10-23 13:27:08 transreid.train INFO: Epoch[1] Iter[20/186] Loss: 8.230, Acc: 0.001, Base Lr: 1.19e-05
+2025-10-23 13:27:14 transreid.train INFO: Epoch[1] Iter[40/186] Loss: 8.203, Acc: 0.001, Base Lr: 1.19e-05
+2025-10-23 13:27:19 transreid.train INFO: Epoch[1] Iter[60/186] Loss: 8.193, Acc: 0.001, Base Lr: 1.19e-05
+2025-10-23 13:27:25 transreid.train INFO: Epoch[1] Iter[80/186] Loss: 8.184, Acc: 0.001, Base Lr: 1.19e-05
+2025-10-23 13:27:31 transreid.train INFO: Epoch[1] Iter[100/186] Loss: 8.175, Acc: 0.001, Base Lr: 1.19e-05
+2025-10-23 13:27:36 transreid.train INFO: Epoch[1] Iter[120/186] Loss: 8.159, Acc: 0.001, Base Lr: 1.19e-05
+2025-10-23 13:27:42 transreid.train INFO: Epoch[1] Iter[140/186] Loss: 8.145, Acc: 0.001, Base Lr: 1.19e-05
+2025-10-23 13:27:48 transreid.train INFO: Epoch[1] Iter[160/186] Loss: 8.131, Acc: 0.001, Base Lr: 1.19e-05
+2025-10-23 13:27:53 transreid.train INFO: Epoch[1] Iter[180/186] Loss: 8.123, Acc: 0.001, Base Lr: 1.19e-05
+2025-10-23 13:27:54 transreid.train INFO: Epoch 1 done. Time per epoch: 53.696[s] Speed: 218.1[samples/s]
+2025-10-23 13:28:00 transreid.train INFO: Epoch[2] Iter[20/186] Loss: 7.921, Acc: 0.002, Base Lr: 2.18e-05
+2025-10-23 13:28:06 transreid.train INFO: Epoch[2] Iter[40/186] Loss: 7.889, Acc: 0.004, Base Lr: 2.18e-05
+2025-10-23 13:28:11 transreid.train INFO: Epoch[2] Iter[60/186] Loss: 7.844, Acc: 0.004, Base Lr: 2.18e-05
+2025-10-23 13:28:17 transreid.train INFO: Epoch[2] Iter[80/186] Loss: 7.812, Acc: 0.006, Base Lr: 2.18e-05
+2025-10-23 13:28:22 transreid.train INFO: Epoch[2] Iter[100/186] Loss: 7.786, Acc: 0.007, Base Lr: 2.18e-05
+2025-10-23 13:28:28 transreid.train INFO: Epoch[2] Iter[120/186] Loss: 7.764, Acc: 0.009, Base Lr: 2.18e-05
+2025-10-23 13:28:33 transreid.train INFO: Epoch[2] Iter[140/186] Loss: 7.745, Acc: 0.013, Base Lr: 2.18e-05
+2025-10-23 13:28:39 transreid.train INFO: Epoch[2] Iter[160/186] Loss: 7.727, Acc: 0.019, Base Lr: 2.18e-05
+2025-10-23 13:28:45 transreid.train INFO: Epoch[2] Iter[180/186] Loss: 7.709, Acc: 0.032, Base Lr: 2.18e-05
+2025-10-23 13:28:46 transreid.train INFO: Epoch 2 done. Time per epoch: 51.417[s] Speed: 227.8[samples/s]
+2025-10-23 13:28:52 transreid.train INFO: Epoch[3] Iter[20/186] Loss: 7.520, Acc: 0.070, Base Lr: 3.17e-05
+2025-10-23 13:28:57 transreid.train INFO: Epoch[3] Iter[40/186] Loss: 7.486, Acc: 0.099, Base Lr: 3.17e-05
+2025-10-23 13:29:03 transreid.train INFO: Epoch[3] Iter[60/186] Loss: 7.463, Acc: 0.105, Base Lr: 3.17e-05
+2025-10-23 13:29:09 transreid.train INFO: Epoch[3] Iter[80/186] Loss: 7.442, Acc: 0.121, Base Lr: 3.17e-05
+2025-10-23 13:29:14 transreid.train INFO: Epoch[3] Iter[100/186] Loss: 7.426, Acc: 0.140, Base Lr: 3.17e-05
+2025-10-23 13:29:20 transreid.train INFO: Epoch[3] Iter[120/186] Loss: 7.411, Acc: 0.157, Base Lr: 3.17e-05
+2025-10-23 13:29:25 transreid.train INFO: Epoch[3] Iter[140/186] Loss: 7.397, Acc: 0.175, Base Lr: 3.17e-05
+2025-10-23 13:29:31 transreid.train INFO: Epoch[3] Iter[160/186] Loss: 7.384, Acc: 0.195, Base Lr: 3.17e-05
+2025-10-23 13:29:37 transreid.train INFO: Epoch[3] Iter[180/186] Loss: 7.371, Acc: 0.217, Base Lr: 3.17e-05
+2025-10-23 13:29:38 transreid.train INFO: Epoch 3 done. Time per epoch: 52.305[s] Speed: 225.1[samples/s]
+2025-10-23 13:29:44 transreid.train INFO: Epoch[4] Iter[20/186] Loss: 7.234, Acc: 0.173, Base Lr: 4.16e-05
+2025-10-23 13:29:50 transreid.train INFO: Epoch[4] Iter[40/186] Loss: 7.220, Acc: 0.194, Base Lr: 4.16e-05
+2025-10-23 13:29:55 transreid.train INFO: Epoch[4] Iter[60/186] Loss: 7.202, Acc: 0.211, Base Lr: 4.16e-05
+2025-10-23 13:30:01 transreid.train INFO: Epoch[4] Iter[80/186] Loss: 7.187, Acc: 0.237, Base Lr: 4.16e-05
+2025-10-23 13:30:06 transreid.train INFO: Epoch[4] Iter[100/186] Loss: 7.170, Acc: 0.248, Base Lr: 4.16e-05
+2025-10-23 13:30:12 transreid.train INFO: Epoch[4] Iter[120/186] Loss: 7.154, Acc: 0.272, Base Lr: 4.16e-05
+2025-10-23 13:30:18 transreid.train INFO: Epoch[4] Iter[140/186] Loss: 7.139, Acc: 0.289, Base Lr: 4.16e-05
+2025-10-23 13:30:23 transreid.train INFO: Epoch[4] Iter[160/186] Loss: 7.122, Acc: 0.310, Base Lr: 4.16e-05
+2025-10-23 13:30:29 transreid.train INFO: Epoch[4] Iter[180/186] Loss: 7.104, Acc: 0.334, Base Lr: 4.16e-05
+2025-10-23 13:30:30 transreid.train INFO: Epoch 4 done. Time per epoch: 52.167[s] Speed: 225.7[samples/s]
+2025-10-23 13:30:36 transreid.train INFO: Epoch[5] Iter[20/186] Loss: 6.983, Acc: 0.189, Base Lr: 5.15e-05
+2025-10-23 13:30:41 transreid.train INFO: Epoch[5] Iter[40/186] Loss: 6.954, Acc: 0.198, Base Lr: 5.15e-05
+2025-10-23 13:30:47 transreid.train INFO: Epoch[5] Iter[60/186] Loss: 6.937, Acc: 0.209, Base Lr: 5.15e-05
+2025-10-23 13:30:53 transreid.train INFO: Epoch[5] Iter[80/186] Loss: 6.922, Acc: 0.227, Base Lr: 5.15e-05
+2025-10-23 13:30:58 transreid.train INFO: Epoch[5] Iter[100/186] Loss: 6.907, Acc: 0.233, Base Lr: 5.15e-05
+2025-10-23 13:31:04 transreid.train INFO: Epoch[5] Iter[120/186] Loss: 6.895, Acc: 0.259, Base Lr: 5.15e-05
+2025-10-23 13:31:09 transreid.train INFO: Epoch[5] Iter[140/186] Loss: 6.877, Acc: 0.280, Base Lr: 5.15e-05
+2025-10-23 13:31:15 transreid.train INFO: Epoch[5] Iter[160/186] Loss: 6.857, Acc: 0.301, Base Lr: 5.15e-05
+2025-10-23 13:31:21 transreid.train INFO: Epoch[5] Iter[180/186] Loss: 6.832, Acc: 0.335, Base Lr: 5.15e-05
+2025-10-23 13:31:22 transreid.train INFO: Epoch 5 done. Time per epoch: 51.476[s] Speed: 227.5[samples/s]
+2025-10-23 13:31:28 transreid.train INFO: Epoch[6] Iter[20/186] Loss: 6.755, Acc: 0.197, Base Lr: 6.14e-05
+2025-10-23 13:31:33 transreid.train INFO: Epoch[6] Iter[40/186] Loss: 6.746, Acc: 0.203, Base Lr: 6.14e-05
+2025-10-23 13:31:39 transreid.train INFO: Epoch[6] Iter[60/186] Loss: 6.714, Acc: 0.224, Base Lr: 6.14e-05
+2025-10-23 13:31:44 transreid.train INFO: Epoch[6] Iter[80/186] Loss: 6.691, Acc: 0.237, Base Lr: 6.14e-05
+2025-10-23 13:31:50 transreid.train INFO: Epoch[6] Iter[100/186] Loss: 6.678, Acc: 0.256, Base Lr: 6.14e-05
+2025-10-23 13:31:56 transreid.train INFO: Epoch[6] Iter[120/186] Loss: 6.651, Acc: 0.274, Base Lr: 6.14e-05
+2025-10-23 13:32:01 transreid.train INFO: Epoch[6] Iter[140/186] Loss: 6.620, Acc: 0.301, Base Lr: 6.14e-05
+2025-10-23 13:32:07 transreid.train INFO: Epoch[6] Iter[160/186] Loss: 6.590, Acc: 0.324, Base Lr: 6.14e-05
+2025-10-23 13:32:13 transreid.train INFO: Epoch[6] Iter[180/186] Loss: 6.545, Acc: 0.355, Base Lr: 6.14e-05
+2025-10-23 13:32:13 transreid.train INFO: Epoch 6 done. Time per epoch: 51.910[s] Speed: 225.6[samples/s]
+2025-10-23 13:32:19 transreid.train INFO: Epoch[7] Iter[20/186] Loss: 6.450, Acc: 0.191, Base Lr: 7.13e-05
+2025-10-23 13:32:25 transreid.train INFO: Epoch[7] Iter[40/186] Loss: 6.401, Acc: 0.203, Base Lr: 7.13e-05
+2025-10-23 13:32:31 transreid.train INFO: Epoch[7] Iter[60/186] Loss: 6.393, Acc: 0.213, Base Lr: 7.13e-05
+2025-10-23 13:32:36 transreid.train INFO: Epoch[7] Iter[80/186] Loss: 6.381, Acc: 0.222, Base Lr: 7.13e-05
+2025-10-23 13:32:42 transreid.train INFO: Epoch[7] Iter[100/186] Loss: 6.353, Acc: 0.241, Base Lr: 7.13e-05
+2025-10-23 13:32:47 transreid.train INFO: Epoch[7] Iter[120/186] Loss: 6.315, Acc: 0.266, Base Lr: 7.13e-05
+2025-10-23 13:32:53 transreid.train INFO: Epoch[7] Iter[140/186] Loss: 6.293, Acc: 0.285, Base Lr: 7.13e-05
+2025-10-23 13:32:58 transreid.train INFO: Epoch[7] Iter[160/186] Loss: 6.259, Acc: 0.313, Base Lr: 7.13e-05
+2025-10-23 13:33:04 transreid.train INFO: Epoch[7] Iter[180/186] Loss: 6.223, Acc: 0.347, Base Lr: 7.13e-05
+2025-10-23 13:33:05 transreid.train INFO: Epoch 7 done. Time per epoch: 51.742[s] Speed: 227.6[samples/s]
+2025-10-23 13:33:11 transreid.train INFO: Epoch[8] Iter[20/186] Loss: 6.182, Acc: 0.203, Base Lr: 8.12e-05
+2025-10-23 13:33:17 transreid.train INFO: Epoch[8] Iter[40/186] Loss: 6.168, Acc: 0.204, Base Lr: 8.12e-05
+2025-10-23 13:33:22 transreid.train INFO: Epoch[8] Iter[60/186] Loss: 6.153, Acc: 0.213, Base Lr: 8.12e-05
+2025-10-23 13:33:28 transreid.train INFO: Epoch[8] Iter[80/186] Loss: 6.115, Acc: 0.217, Base Lr: 8.12e-05
+2025-10-23 13:33:34 transreid.train INFO: Epoch[8] Iter[100/186] Loss: 6.076, Acc: 0.238, Base Lr: 8.12e-05
+2025-10-23 13:33:39 transreid.train INFO: Epoch[8] Iter[120/186] Loss: 6.037, Acc: 0.266, Base Lr: 8.12e-05
+2025-10-23 13:33:45 transreid.train INFO: Epoch[8] Iter[140/186] Loss: 5.997, Acc: 0.287, Base Lr: 8.12e-05
+2025-10-23 13:33:51 transreid.train INFO: Epoch[8] Iter[160/186] Loss: 5.954, Acc: 0.315, Base Lr: 8.12e-05
+2025-10-23 13:33:56 transreid.train INFO: Epoch[8] Iter[180/186] Loss: 5.900, Acc: 0.353, Base Lr: 8.12e-05
+2025-10-23 13:33:57 transreid.train INFO: Epoch 8 done. Time per epoch: 52.213[s] Speed: 225.5[samples/s]
+2025-10-23 13:34:03 transreid.train INFO: Epoch[9] Iter[20/186] Loss: 5.873, Acc: 0.204, Base Lr: 9.11e-05
+2025-10-23 13:34:09 transreid.train INFO: Epoch[9] Iter[40/186] Loss: 5.858, Acc: 0.200, Base Lr: 9.11e-05
+2025-10-23 13:34:15 transreid.train INFO: Epoch[9] Iter[60/186] Loss: 5.829, Acc: 0.207, Base Lr: 9.11e-05
+2025-10-23 13:34:20 transreid.train INFO: Epoch[9] Iter[80/186] Loss: 5.803, Acc: 0.219, Base Lr: 9.11e-05
+2025-10-23 13:34:26 transreid.train INFO: Epoch[9] Iter[100/186] Loss: 5.748, Acc: 0.244, Base Lr: 9.11e-05
+2025-10-23 13:34:32 transreid.train INFO: Epoch[9] Iter[120/186] Loss: 5.705, Acc: 0.266, Base Lr: 9.11e-05
+2025-10-23 13:34:37 transreid.train INFO: Epoch[9] Iter[140/186] Loss: 5.658, Acc: 0.291, Base Lr: 9.11e-05
+2025-10-23 13:34:43 transreid.train INFO: Epoch[9] Iter[160/186] Loss: 5.602, Acc: 0.320, Base Lr: 9.11e-05
+2025-10-23 13:34:49 transreid.train INFO: Epoch[9] Iter[180/186] Loss: 5.520, Acc: 0.361, Base Lr: 9.11e-05
+2025-10-23 13:34:49 transreid.train INFO: Epoch 9 done. Time per epoch: 52.009[s] Speed: 225.2[samples/s]
+2025-10-23 13:34:55 transreid.train INFO: Epoch[10] Iter[20/186] Loss: 5.599, Acc: 0.225, Base Lr: 1.01e-04
+2025-10-23 13:35:01 transreid.train INFO: Epoch[10] Iter[40/186] Loss: 5.577, Acc: 0.211, Base Lr: 1.01e-04
+2025-10-23 13:35:06 transreid.train INFO: Epoch[10] Iter[60/186] Loss: 5.505, Acc: 0.229, Base Lr: 1.01e-04
+2025-10-23 13:35:12 transreid.train INFO: Epoch[10] Iter[80/186] Loss: 5.450, Acc: 0.245, Base Lr: 1.01e-04
+2025-10-23 13:35:18 transreid.train INFO: Epoch[10] Iter[100/186] Loss: 5.401, Acc: 0.262, Base Lr: 1.01e-04
+2025-10-23 13:35:23 transreid.train INFO: Epoch[10] Iter[120/186] Loss: 5.349, Acc: 0.280, Base Lr: 1.01e-04
+2025-10-23 13:35:29 transreid.train INFO: Epoch[10] Iter[140/186] Loss: 5.286, Acc: 0.305, Base Lr: 1.01e-04
+2025-10-23 13:35:35 transreid.train INFO: Epoch[10] Iter[160/186] Loss: 5.218, Acc: 0.329, Base Lr: 1.01e-04
+2025-10-23 13:35:40 transreid.train INFO: Epoch[10] Iter[180/186] Loss: 5.122, Acc: 0.370, Base Lr: 1.01e-04
+2025-10-23 13:35:41 transreid.train INFO: Epoch 10 done. Time per epoch: 51.913[s] Speed: 225.6[samples/s]
+2025-10-23 13:36:14 transreid.train INFO: Validation Results - Epoch: 10
+2025-10-23 13:36:14 transreid.train INFO: mAP: 81.1%
+2025-10-23 13:36:14 transreid.train INFO: CMC curve, Rank-1  :91.6%
+2025-10-23 13:36:14 transreid.train INFO: CMC curve, Rank-5  :96.3%
+2025-10-23 13:36:14 transreid.train INFO: CMC curve, Rank-10 :97.7%
+2025-10-23 13:36:21 transreid.train INFO: Epoch[11] Iter[20/186] Loss: 5.290, Acc: 0.204, Base Lr: 1.11e-04
+2025-10-23 13:36:26 transreid.train INFO: Epoch[11] Iter[40/186] Loss: 5.236, Acc: 0.214, Base Lr: 1.11e-04
+2025-10-23 13:36:32 transreid.train INFO: Epoch[11] Iter[60/186] Loss: 5.173, Acc: 0.235, Base Lr: 1.11e-04
+2025-10-23 13:36:37 transreid.train INFO: Epoch[11] Iter[80/186] Loss: 5.090, Acc: 0.269, Base Lr: 1.11e-04
+2025-10-23 13:36:43 transreid.train INFO: Epoch[11] Iter[100/186] Loss: 5.032, Acc: 0.288, Base Lr: 1.11e-04
+2025-10-23 13:36:49 transreid.train INFO: Epoch[11] Iter[120/186] Loss: 4.971, Acc: 0.308, Base Lr: 1.11e-04
+2025-10-23 13:36:54 transreid.train INFO: Epoch[11] Iter[140/186] Loss: 4.893, Acc: 0.336, Base Lr: 1.11e-04
+2025-10-23 13:37:00 transreid.train INFO: Epoch[11] Iter[160/186] Loss: 4.807, Acc: 0.363, Base Lr: 1.11e-04
+2025-10-23 13:37:06 transreid.train INFO: Epoch[11] Iter[180/186] Loss: 4.690, Acc: 0.402, Base Lr: 1.11e-04
+2025-10-23 13:37:07 transreid.train INFO: Epoch 11 done. Time per epoch: 52.535[s] Speed: 224.2[samples/s]
+2025-10-23 13:37:13 transreid.train INFO: Epoch[12] Iter[20/186] Loss: 4.878, Acc: 0.228, Base Lr: 1.21e-04
+2025-10-23 13:37:18 transreid.train INFO: Epoch[12] Iter[40/186] Loss: 4.829, Acc: 0.254, Base Lr: 1.21e-04
+2025-10-23 13:37:24 transreid.train INFO: Epoch[12] Iter[60/186] Loss: 4.783, Acc: 0.267, Base Lr: 1.21e-04
+2025-10-23 13:37:29 transreid.train INFO: Epoch[12] Iter[80/186] Loss: 4.679, Acc: 0.293, Base Lr: 1.21e-04
+2025-10-23 13:37:35 transreid.train INFO: Epoch[12] Iter[100/186] Loss: 4.608, Acc: 0.312, Base Lr: 1.21e-04
+2025-10-23 13:37:41 transreid.train INFO: Epoch[12] Iter[120/186] Loss: 4.530, Acc: 0.336, Base Lr: 1.21e-04
+2025-10-23 13:37:46 transreid.train INFO: Epoch[12] Iter[140/186] Loss: 4.445, Acc: 0.363, Base Lr: 1.21e-04
+2025-10-23 13:37:52 transreid.train INFO: Epoch[12] Iter[160/186] Loss: 4.364, Acc: 0.389, Base Lr: 1.21e-04
+2025-10-23 13:37:58 transreid.train INFO: Epoch[12] Iter[180/186] Loss: 4.241, Acc: 0.430, Base Lr: 1.21e-04
+2025-10-23 13:37:59 transreid.train INFO: Epoch 12 done. Time per epoch: 51.808[s] Speed: 227.3[samples/s]
+2025-10-23 13:38:05 transreid.train INFO: Epoch[13] Iter[20/186] Loss: 4.492, Acc: 0.273, Base Lr: 1.31e-04
+2025-10-23 13:38:10 transreid.train INFO: Epoch[13] Iter[40/186] Loss: 4.397, Acc: 0.287, Base Lr: 1.31e-04
+2025-10-23 13:38:16 transreid.train INFO: Epoch[13] Iter[60/186] Loss: 4.358, Acc: 0.297, Base Lr: 1.31e-04
+2025-10-23 13:38:22 transreid.train INFO: Epoch[13] Iter[80/186] Loss: 4.291, Acc: 0.322, Base Lr: 1.31e-04
+2025-10-23 13:38:27 transreid.train INFO: Epoch[13] Iter[100/186] Loss: 4.217, Acc: 0.345, Base Lr: 1.31e-04
+2025-10-23 13:38:33 transreid.train INFO: Epoch[13] Iter[120/186] Loss: 4.140, Acc: 0.370, Base Lr: 1.31e-04
+2025-10-23 13:38:38 transreid.train INFO: Epoch[13] Iter[140/186] Loss: 4.045, Acc: 0.404, Base Lr: 1.31e-04
+2025-10-23 13:38:44 transreid.train INFO: Epoch[13] Iter[160/186] Loss: 3.941, Acc: 0.438, Base Lr: 1.31e-04
+2025-10-23 13:38:50 transreid.train INFO: Epoch[13] Iter[180/186] Loss: 3.793, Acc: 0.480, Base Lr: 1.31e-04
+2025-10-23 13:38:50 transreid.train INFO: Epoch 13 done. Time per epoch: 51.746[s] Speed: 226.3[samples/s]
+2025-10-23 13:38:57 transreid.train INFO: Epoch[14] Iter[20/186] Loss: 4.125, Acc: 0.309, Base Lr: 1.41e-04
+2025-10-23 13:39:02 transreid.train INFO: Epoch[14] Iter[40/186] Loss: 4.069, Acc: 0.318, Base Lr: 1.41e-04
+2025-10-23 13:39:08 transreid.train INFO: Epoch[14] Iter[60/186] Loss: 3.998, Acc: 0.341, Base Lr: 1.41e-04
+2025-10-23 13:39:13 transreid.train INFO: Epoch[14] Iter[80/186] Loss: 3.903, Acc: 0.363, Base Lr: 1.41e-04
+2025-10-23 13:39:19 transreid.train INFO: Epoch[14] Iter[100/186] Loss: 3.813, Acc: 0.397, Base Lr: 1.41e-04
+2025-10-23 13:39:24 transreid.train INFO: Epoch[14] Iter[120/186] Loss: 3.715, Acc: 0.430, Base Lr: 1.41e-04
+2025-10-23 13:39:30 transreid.train INFO: Epoch[14] Iter[140/186] Loss: 3.609, Acc: 0.463, Base Lr: 1.41e-04
+2025-10-23 13:39:36 transreid.train INFO: Epoch[14] Iter[160/186] Loss: 3.494, Acc: 0.496, Base Lr: 1.41e-04
+2025-10-23 13:39:41 transreid.train INFO: Epoch[14] Iter[180/186] Loss: 3.351, Acc: 0.533, Base Lr: 1.41e-04
+2025-10-23 13:39:42 transreid.train INFO: Epoch 14 done. Time per epoch: 51.572[s] Speed: 227.1[samples/s]
+2025-10-23 13:39:48 transreid.train INFO: Epoch[15] Iter[20/186] Loss: 3.717, Acc: 0.370, Base Lr: 1.50e-04
+2025-10-23 13:39:54 transreid.train INFO: Epoch[15] Iter[40/186] Loss: 3.599, Acc: 0.405, Base Lr: 1.50e-04
+2025-10-23 13:39:59 transreid.train INFO: Epoch[15] Iter[60/186] Loss: 3.544, Acc: 0.421, Base Lr: 1.50e-04
+2025-10-23 13:40:05 transreid.train INFO: Epoch[15] Iter[80/186] Loss: 3.468, Acc: 0.443, Base Lr: 1.50e-04
+2025-10-23 13:40:11 transreid.train INFO: Epoch[15] Iter[100/186] Loss: 3.351, Acc: 0.478, Base Lr: 1.50e-04
+2025-10-23 13:40:16 transreid.train INFO: Epoch[15] Iter[120/186] Loss: 3.286, Acc: 0.504, Base Lr: 1.50e-04
+2025-10-23 13:40:22 transreid.train INFO: Epoch[15] Iter[140/186] Loss: 3.184, Acc: 0.534, Base Lr: 1.50e-04
+2025-10-23 13:40:28 transreid.train INFO: Epoch[15] Iter[160/186] Loss: 3.076, Acc: 0.564, Base Lr: 1.50e-04
+2025-10-23 13:40:33 transreid.train INFO: Epoch[15] Iter[180/186] Loss: 2.933, Acc: 0.598, Base Lr: 1.50e-04
+2025-10-23 13:40:34 transreid.train INFO: Epoch 15 done. Time per epoch: 52.288[s] Speed: 225.2[samples/s]
+2025-10-23 13:40:40 transreid.train INFO: Epoch[16] Iter[20/186] Loss: 3.362, Acc: 0.410, Base Lr: 1.60e-04
+2025-10-23 13:40:46 transreid.train INFO: Epoch[16] Iter[40/186] Loss: 3.235, Acc: 0.466, Base Lr: 1.60e-04
+2025-10-23 13:40:52 transreid.train INFO: Epoch[16] Iter[60/186] Loss: 3.154, Acc: 0.482, Base Lr: 1.60e-04
+2025-10-23 13:40:57 transreid.train INFO: Epoch[16] Iter[80/186] Loss: 3.070, Acc: 0.503, Base Lr: 1.60e-04
+2025-10-23 13:41:03 transreid.train INFO: Epoch[16] Iter[100/186] Loss: 2.974, Acc: 0.531, Base Lr: 1.60e-04
+2025-10-23 13:41:09 transreid.train INFO: Epoch[16] Iter[120/186] Loss: 2.870, Acc: 0.561, Base Lr: 1.60e-04
+2025-10-23 13:41:14 transreid.train INFO: Epoch[16] Iter[140/186] Loss: 2.770, Acc: 0.587, Base Lr: 1.60e-04
+2025-10-23 13:41:20 transreid.train INFO: Epoch[16] Iter[160/186] Loss: 2.652, Acc: 0.618, Base Lr: 1.60e-04
+2025-10-23 13:41:26 transreid.train INFO: Epoch[16] Iter[180/186] Loss: 2.509, Acc: 0.652, Base Lr: 1.60e-04
+2025-10-23 13:41:26 transreid.train INFO: Epoch 16 done. Time per epoch: 52.109[s] Speed: 224.8[samples/s]
+2025-10-23 13:41:33 transreid.train INFO: Epoch[17] Iter[20/186] Loss: 2.931, Acc: 0.485, Base Lr: 1.70e-04
+2025-10-23 13:41:38 transreid.train INFO: Epoch[17] Iter[40/186] Loss: 2.818, Acc: 0.524, Base Lr: 1.70e-04
+2025-10-23 13:41:43 transreid.train INFO: Epoch[17] Iter[60/186] Loss: 2.771, Acc: 0.541, Base Lr: 1.70e-04
+2025-10-23 13:41:49 transreid.train INFO: Epoch[17] Iter[80/186] Loss: 2.688, Acc: 0.571, Base Lr: 1.70e-04
+2025-10-23 13:41:55 transreid.train INFO: Epoch[17] Iter[100/186] Loss: 2.576, Acc: 0.602, Base Lr: 1.70e-04
+2025-10-23 13:42:00 transreid.train INFO: Epoch[17] Iter[120/186] Loss: 2.484, Acc: 0.629, Base Lr: 1.70e-04
+2025-10-23 13:42:07 transreid.train INFO: Epoch[17] Iter[140/186] Loss: 2.379, Acc: 0.659, Base Lr: 1.70e-04
+2025-10-23 13:42:12 transreid.train INFO: Epoch[17] Iter[160/186] Loss: 2.269, Acc: 0.688, Base Lr: 1.70e-04
+2025-10-23 13:42:18 transreid.train INFO: Epoch[17] Iter[180/186] Loss: 2.128, Acc: 0.715, Base Lr: 1.70e-04
+2025-10-23 13:42:19 transreid.train INFO: Epoch 17 done. Time per epoch: 52.766[s] Speed: 223.2[samples/s]
+2025-10-23 13:42:25 transreid.train INFO: Epoch[18] Iter[20/186] Loss: 2.609, Acc: 0.529, Base Lr: 1.80e-04
+2025-10-23 13:42:31 transreid.train INFO: Epoch[18] Iter[40/186] Loss: 2.499, Acc: 0.563, Base Lr: 1.80e-04
+2025-10-23 13:42:37 transreid.train INFO: Epoch[18] Iter[60/186] Loss: 2.414, Acc: 0.597, Base Lr: 1.80e-04
+2025-10-23 13:42:42 transreid.train INFO: Epoch[18] Iter[80/186] Loss: 2.322, Acc: 0.626, Base Lr: 1.80e-04
+2025-10-23 13:42:48 transreid.train INFO: Epoch[18] Iter[100/186] Loss: 2.232, Acc: 0.654, Base Lr: 1.80e-04
+2025-10-23 13:42:54 transreid.train INFO: Epoch[18] Iter[120/186] Loss: 2.134, Acc: 0.684, Base Lr: 1.80e-04
+2025-10-23 13:42:59 transreid.train INFO: Epoch[18] Iter[140/186] Loss: 2.028, Acc: 0.710, Base Lr: 1.80e-04
+2025-10-23 13:43:05 transreid.train INFO: Epoch[18] Iter[160/186] Loss: 1.923, Acc: 0.736, Base Lr: 1.80e-04
+2025-10-23 13:43:11 transreid.train INFO: Epoch[18] Iter[180/186] Loss: 1.806, Acc: 0.760, Base Lr: 1.80e-04
+2025-10-23 13:43:11 transreid.train INFO: Epoch 18 done. Time per epoch: 52.233[s] Speed: 224.2[samples/s]
+2025-10-23 13:43:18 transreid.train INFO: Epoch[19] Iter[20/186] Loss: 2.313, Acc: 0.600, Base Lr: 1.90e-04
+2025-10-23 13:43:23 transreid.train INFO: Epoch[19] Iter[40/186] Loss: 2.193, Acc: 0.624, Base Lr: 1.90e-04
+2025-10-23 13:43:29 transreid.train INFO: Epoch[19] Iter[60/186] Loss: 2.075, Acc: 0.665, Base Lr: 1.90e-04
+2025-10-23 13:43:35 transreid.train INFO: Epoch[19] Iter[80/186] Loss: 1.988, Acc: 0.690, Base Lr: 1.90e-04
+2025-10-23 13:43:40 transreid.train INFO: Epoch[19] Iter[100/186] Loss: 1.903, Acc: 0.714, Base Lr: 1.90e-04
+2025-10-23 13:43:46 transreid.train INFO: Epoch[19] Iter[120/186] Loss: 1.797, Acc: 0.741, Base Lr: 1.90e-04
+2025-10-23 13:43:51 transreid.train INFO: Epoch[19] Iter[140/186] Loss: 1.700, Acc: 0.764, Base Lr: 1.90e-04
+2025-10-23 13:43:57 transreid.train INFO: Epoch[19] Iter[160/186] Loss: 1.613, Acc: 0.782, Base Lr: 1.90e-04
+2025-10-23 13:44:02 transreid.train INFO: Epoch[19] Iter[180/186] Loss: 1.513, Acc: 0.801, Base Lr: 1.90e-04
+2025-10-23 13:44:03 transreid.train INFO: Epoch 19 done. Time per epoch: 51.811[s] Speed: 226.1[samples/s]
+2025-10-23 13:44:09 transreid.train INFO: Epoch[20] Iter[20/186] Loss: 1.902, Acc: 0.678, Base Lr: 1.87e-04
+2025-10-23 13:44:15 transreid.train INFO: Epoch[20] Iter[40/186] Loss: 1.838, Acc: 0.691, Base Lr: 1.87e-04
+2025-10-23 13:44:21 transreid.train INFO: Epoch[20] Iter[60/186] Loss: 1.733, Acc: 0.718, Base Lr: 1.87e-04
+2025-10-23 13:44:26 transreid.train INFO: Epoch[20] Iter[80/186] Loss: 1.649, Acc: 0.746, Base Lr: 1.87e-04
+2025-10-23 13:44:32 transreid.train INFO: Epoch[20] Iter[100/186] Loss: 1.581, Acc: 0.764, Base Lr: 1.87e-04
+2025-10-23 13:44:37 transreid.train INFO: Epoch[20] Iter[120/186] Loss: 1.504, Acc: 0.785, Base Lr: 1.87e-04
+2025-10-23 13:44:43 transreid.train INFO: Epoch[20] Iter[140/186] Loss: 1.416, Acc: 0.807, Base Lr: 1.87e-04
+2025-10-23 13:44:49 transreid.train INFO: Epoch[20] Iter[160/186] Loss: 1.337, Acc: 0.825, Base Lr: 1.87e-04
+2025-10-23 13:44:54 transreid.train INFO: Epoch[20] Iter[180/186] Loss: 1.256, Acc: 0.839, Base Lr: 1.87e-04
+2025-10-23 13:44:55 transreid.train INFO: Epoch 20 done. Time per epoch: 52.204[s] Speed: 225.6[samples/s]
+2025-10-23 13:45:27 transreid.train INFO: Validation Results - Epoch: 20
+2025-10-23 13:45:27 transreid.train INFO: mAP: 87.1%
+2025-10-23 13:45:27 transreid.train INFO: CMC curve, Rank-1  :94.4%
+2025-10-23 13:45:27 transreid.train INFO: CMC curve, Rank-5  :97.7%
+2025-10-23 13:45:27 transreid.train INFO: CMC curve, Rank-10 :98.5%
+2025-10-23 13:45:34 transreid.train INFO: Epoch[21] Iter[20/186] Loss: 1.573, Acc: 0.729, Base Lr: 1.85e-04
+2025-10-23 13:45:39 transreid.train INFO: Epoch[21] Iter[40/186] Loss: 1.535, Acc: 0.754, Base Lr: 1.85e-04
+2025-10-23 13:45:45 transreid.train INFO: Epoch[21] Iter[60/186] Loss: 1.451, Acc: 0.778, Base Lr: 1.85e-04
+2025-10-23 13:45:51 transreid.train INFO: Epoch[21] Iter[80/186] Loss: 1.371, Acc: 0.798, Base Lr: 1.85e-04
+2025-10-23 13:45:56 transreid.train INFO: Epoch[21] Iter[100/186] Loss: 1.319, Acc: 0.808, Base Lr: 1.85e-04
+2025-10-23 13:46:02 transreid.train INFO: Epoch[21] Iter[120/186] Loss: 1.246, Acc: 0.826, Base Lr: 1.85e-04
+2025-10-23 13:46:07 transreid.train INFO: Epoch[21] Iter[140/186] Loss: 1.186, Acc: 0.840, Base Lr: 1.85e-04
+2025-10-23 13:46:14 transreid.train INFO: Epoch[21] Iter[160/186] Loss: 1.119, Acc: 0.855, Base Lr: 1.85e-04
+2025-10-23 13:46:20 transreid.train INFO: Epoch[21] Iter[180/186] Loss: 1.050, Acc: 0.868, Base Lr: 1.85e-04
+2025-10-23 13:46:21 transreid.train INFO: Epoch 21 done. Time per epoch: 53.779[s] Speed: 217.8[samples/s]
+2025-10-23 13:46:28 transreid.train INFO: Epoch[22] Iter[20/186] Loss: 1.449, Acc: 0.753, Base Lr: 1.84e-04
+2025-10-23 13:46:35 transreid.train INFO: Epoch[22] Iter[40/186] Loss: 1.346, Acc: 0.792, Base Lr: 1.84e-04
+2025-10-23 13:46:41 transreid.train INFO: Epoch[22] Iter[60/186] Loss: 1.255, Acc: 0.816, Base Lr: 1.84e-04
+2025-10-23 13:46:48 transreid.train INFO: Epoch[22] Iter[80/186] Loss: 1.198, Acc: 0.829, Base Lr: 1.84e-04
+2025-10-23 13:46:54 transreid.train INFO: Epoch[22] Iter[100/186] Loss: 1.124, Acc: 0.845, Base Lr: 1.84e-04
+2025-10-23 13:47:00 transreid.train INFO: Epoch[22] Iter[120/186] Loss: 1.073, Acc: 0.857, Base Lr: 1.84e-04
+2025-10-23 13:47:07 transreid.train INFO: Epoch[22] Iter[140/186] Loss: 1.007, Acc: 0.873, Base Lr: 1.84e-04
+2025-10-23 13:47:14 transreid.train INFO: Epoch[22] Iter[160/186] Loss: 0.948, Acc: 0.883, Base Lr: 1.84e-04
+2025-10-23 13:47:20 transreid.train INFO: Epoch[22] Iter[180/186] Loss: 0.888, Acc: 0.892, Base Lr: 1.84e-04
+2025-10-23 13:47:21 transreid.train INFO: Epoch 22 done. Time per epoch: 60.026[s] Speed: 195.1[samples/s]
+2025-10-23 13:47:28 transreid.train INFO: Epoch[23] Iter[20/186] Loss: 1.244, Acc: 0.793, Base Lr: 1.82e-04
+2025-10-23 13:47:35 transreid.train INFO: Epoch[23] Iter[40/186] Loss: 1.088, Acc: 0.834, Base Lr: 1.82e-04
+2025-10-23 13:47:41 transreid.train INFO: Epoch[23] Iter[60/186] Loss: 1.055, Acc: 0.850, Base Lr: 1.82e-04
+2025-10-23 13:47:48 transreid.train INFO: Epoch[23] Iter[80/186] Loss: 1.003, Acc: 0.864, Base Lr: 1.82e-04
+2025-10-23 13:47:54 transreid.train INFO: Epoch[23] Iter[100/186] Loss: 0.951, Acc: 0.875, Base Lr: 1.82e-04
+2025-10-23 13:48:01 transreid.train INFO: Epoch[23] Iter[120/186] Loss: 0.897, Acc: 0.887, Base Lr: 1.82e-04
+2025-10-23 13:48:07 transreid.train INFO: Epoch[23] Iter[140/186] Loss: 0.847, Acc: 0.896, Base Lr: 1.82e-04
+2025-10-23 13:48:12 transreid.train INFO: Epoch[23] Iter[160/186] Loss: 0.798, Acc: 0.906, Base Lr: 1.82e-04
+2025-10-23 13:48:15 transreid.train INFO: Epoch[23] Iter[180/186] Loss: 0.747, Acc: 0.914, Base Lr: 1.82e-04
+2025-10-23 13:48:16 transreid.train INFO: Epoch 23 done. Time per epoch: 54.687[s] Speed: 215.3[samples/s]
+2025-10-23 13:48:20 transreid.train INFO: Epoch[24] Iter[20/186] Loss: 1.090, Acc: 0.823, Base Lr: 1.81e-04
+2025-10-23 13:48:23 transreid.train INFO: Epoch[24] Iter[40/186] Loss: 0.982, Acc: 0.854, Base Lr: 1.81e-04
+2025-10-23 13:48:26 transreid.train INFO: Epoch[24] Iter[60/186] Loss: 0.896, Acc: 0.877, Base Lr: 1.81e-04
+2025-10-23 13:48:29 transreid.train INFO: Epoch[24] Iter[80/186] Loss: 0.837, Acc: 0.890, Base Lr: 1.81e-04
+2025-10-23 13:48:32 transreid.train INFO: Epoch[24] Iter[100/186] Loss: 0.795, Acc: 0.895, Base Lr: 1.81e-04
+2025-10-23 13:48:35 transreid.train INFO: Epoch[24] Iter[120/186] Loss: 0.749, Acc: 0.906, Base Lr: 1.81e-04
+2025-10-23 13:48:39 transreid.train INFO: Epoch[24] Iter[140/186] Loss: 0.704, Acc: 0.914, Base Lr: 1.81e-04
+2025-10-23 13:48:42 transreid.train INFO: Epoch[24] Iter[160/186] Loss: 0.658, Acc: 0.923, Base Lr: 1.81e-04
+2025-10-23 13:48:45 transreid.train INFO: Epoch[24] Iter[180/186] Loss: 0.625, Acc: 0.929, Base Lr: 1.81e-04
+2025-10-23 13:48:45 transreid.train INFO: Epoch 24 done. Time per epoch: 29.607[s] Speed: 395.6[samples/s]
+2025-10-23 13:48:49 transreid.train INFO: Epoch[25] Iter[20/186] Loss: 0.914, Acc: 0.848, Base Lr: 1.79e-04
+2025-10-23 13:48:52 transreid.train INFO: Epoch[25] Iter[40/186] Loss: 0.825, Acc: 0.876, Base Lr: 1.79e-04
+2025-10-23 13:48:55 transreid.train INFO: Epoch[25] Iter[60/186] Loss: 0.787, Acc: 0.888, Base Lr: 1.79e-04
+2025-10-23 13:48:59 transreid.train INFO: Epoch[25] Iter[80/186] Loss: 0.731, Acc: 0.905, Base Lr: 1.79e-04
+2025-10-23 13:49:02 transreid.train INFO: Epoch[25] Iter[100/186] Loss: 0.696, Acc: 0.914, Base Lr: 1.79e-04
+2025-10-23 13:49:05 transreid.train INFO: Epoch[25] Iter[120/186] Loss: 0.655, Acc: 0.921, Base Lr: 1.79e-04
+2025-10-23 13:49:08 transreid.train INFO: Epoch[25] Iter[140/186] Loss: 0.612, Acc: 0.930, Base Lr: 1.79e-04
+2025-10-23 13:49:11 transreid.train INFO: Epoch[25] Iter[160/186] Loss: 0.570, Acc: 0.937, Base Lr: 1.79e-04
+2025-10-23 13:49:14 transreid.train INFO: Epoch[25] Iter[180/186] Loss: 0.537, Acc: 0.943, Base Lr: 1.79e-04
+2025-10-23 13:49:15 transreid.train INFO: Epoch 25 done. Time per epoch: 29.682[s] Speed: 396.7[samples/s]
+2025-10-23 13:49:19 transreid.train INFO: Epoch[26] Iter[20/186] Loss: 0.764, Acc: 0.884, Base Lr: 1.78e-04
+2025-10-23 13:49:22 transreid.train INFO: Epoch[26] Iter[40/186] Loss: 0.711, Acc: 0.901, Base Lr: 1.78e-04
+2025-10-23 13:49:25 transreid.train INFO: Epoch[26] Iter[60/186] Loss: 0.662, Acc: 0.913, Base Lr: 1.78e-04
+2025-10-23 13:49:28 transreid.train INFO: Epoch[26] Iter[80/186] Loss: 0.642, Acc: 0.919, Base Lr: 1.78e-04
+2025-10-23 13:49:32 transreid.train INFO: Epoch[26] Iter[100/186] Loss: 0.600, Acc: 0.927, Base Lr: 1.78e-04
+2025-10-23 13:49:35 transreid.train INFO: Epoch[26] Iter[120/186] Loss: 0.559, Acc: 0.936, Base Lr: 1.78e-04
+2025-10-23 13:49:38 transreid.train INFO: Epoch[26] Iter[140/186] Loss: 0.523, Acc: 0.942, Base Lr: 1.78e-04
+2025-10-23 13:49:41 transreid.train INFO: Epoch[26] Iter[160/186] Loss: 0.494, Acc: 0.945, Base Lr: 1.78e-04
+2025-10-23 13:49:44 transreid.train INFO: Epoch[26] Iter[180/186] Loss: 0.463, Acc: 0.950, Base Lr: 1.78e-04
+2025-10-23 13:49:45 transreid.train INFO: Epoch 26 done. Time per epoch: 29.863[s] Speed: 392.2[samples/s]
+2025-10-23 13:49:49 transreid.train INFO: Epoch[27] Iter[20/186] Loss: 0.674, Acc: 0.908, Base Lr: 1.76e-04
+2025-10-23 13:49:52 transreid.train INFO: Epoch[27] Iter[40/186] Loss: 0.617, Acc: 0.923, Base Lr: 1.76e-04
+2025-10-23 13:49:55 transreid.train INFO: Epoch[27] Iter[60/186] Loss: 0.565, Acc: 0.933, Base Lr: 1.76e-04
+2025-10-23 13:49:58 transreid.train INFO: Epoch[27] Iter[80/186] Loss: 0.535, Acc: 0.934, Base Lr: 1.76e-04
+2025-10-23 13:50:02 transreid.train INFO: Epoch[27] Iter[100/186] Loss: 0.503, Acc: 0.941, Base Lr: 1.76e-04
+2025-10-23 13:50:05 transreid.train INFO: Epoch[27] Iter[120/186] Loss: 0.473, Acc: 0.947, Base Lr: 1.76e-04
+2025-10-23 13:50:08 transreid.train INFO: Epoch[27] Iter[140/186] Loss: 0.448, Acc: 0.952, Base Lr: 1.76e-04
+2025-10-23 13:50:11 transreid.train INFO: Epoch[27] Iter[160/186] Loss: 0.425, Acc: 0.955, Base Lr: 1.76e-04
+2025-10-23 13:50:14 transreid.train INFO: Epoch[27] Iter[180/186] Loss: 0.398, Acc: 0.958, Base Lr: 1.76e-04
+2025-10-23 13:50:15 transreid.train INFO: Epoch 27 done. Time per epoch: 29.728[s] Speed: 394.0[samples/s]
+2025-10-23 13:50:20 transreid.train INFO: Epoch[28] Iter[20/186] Loss: 0.524, Acc: 0.923, Base Lr: 1.74e-04
+2025-10-23 13:50:26 transreid.train INFO: Epoch[28] Iter[40/186] Loss: 0.538, Acc: 0.934, Base Lr: 1.74e-04
+2025-10-23 13:50:32 transreid.train INFO: Epoch[28] Iter[60/186] Loss: 0.499, Acc: 0.943, Base Lr: 1.74e-04
+2025-10-23 13:50:37 transreid.train INFO: Epoch[28] Iter[80/186] Loss: 0.461, Acc: 0.951, Base Lr: 1.74e-04
+2025-10-23 13:50:43 transreid.train INFO: Epoch[28] Iter[100/186] Loss: 0.437, Acc: 0.954, Base Lr: 1.74e-04
+2025-10-23 13:50:48 transreid.train INFO: Epoch[28] Iter[120/186] Loss: 0.412, Acc: 0.958, Base Lr: 1.74e-04
+2025-10-23 13:50:54 transreid.train INFO: Epoch[28] Iter[140/186] Loss: 0.395, Acc: 0.961, Base Lr: 1.74e-04
+2025-10-23 13:51:00 transreid.train INFO: Epoch[28] Iter[160/186] Loss: 0.374, Acc: 0.964, Base Lr: 1.74e-04
+2025-10-23 13:51:05 transreid.train INFO: Epoch[28] Iter[180/186] Loss: 0.352, Acc: 0.966, Base Lr: 1.74e-04
+2025-10-23 13:51:06 transreid.train INFO: Epoch 28 done. Time per epoch: 51.015[s] Speed: 228.3[samples/s]
+2025-10-23 13:51:12 transreid.train INFO: Epoch[29] Iter[20/186] Loss: 0.465, Acc: 0.948, Base Lr: 1.73e-04
+2025-10-23 13:51:18 transreid.train INFO: Epoch[29] Iter[40/186] Loss: 0.435, Acc: 0.949, Base Lr: 1.73e-04
+2025-10-23 13:51:23 transreid.train INFO: Epoch[29] Iter[60/186] Loss: 0.411, Acc: 0.957, Base Lr: 1.73e-04
+2025-10-23 13:51:29 transreid.train INFO: Epoch[29] Iter[80/186] Loss: 0.389, Acc: 0.961, Base Lr: 1.73e-04
+2025-10-23 13:51:34 transreid.train INFO: Epoch[29] Iter[100/186] Loss: 0.365, Acc: 0.964, Base Lr: 1.73e-04
+2025-10-23 13:51:40 transreid.train INFO: Epoch[29] Iter[120/186] Loss: 0.349, Acc: 0.967, Base Lr: 1.73e-04
+2025-10-23 13:51:46 transreid.train INFO: Epoch[29] Iter[140/186] Loss: 0.329, Acc: 0.970, Base Lr: 1.73e-04
+2025-10-23 13:51:51 transreid.train INFO: Epoch[29] Iter[160/186] Loss: 0.314, Acc: 0.972, Base Lr: 1.73e-04
+2025-10-23 13:51:57 transreid.train INFO: Epoch[29] Iter[180/186] Loss: 0.299, Acc: 0.974, Base Lr: 1.73e-04
+2025-10-23 13:51:57 transreid.train INFO: Epoch 29 done. Time per epoch: 51.696[s] Speed: 225.3[samples/s]
+2025-10-23 13:52:04 transreid.train INFO: Epoch[30] Iter[20/186] Loss: 0.417, Acc: 0.951, Base Lr: 1.71e-04
+2025-10-23 13:52:09 transreid.train INFO: Epoch[30] Iter[40/186] Loss: 0.372, Acc: 0.968, Base Lr: 1.71e-04
+2025-10-23 13:52:15 transreid.train INFO: Epoch[30] Iter[60/186] Loss: 0.347, Acc: 0.970, Base Lr: 1.71e-04
+2025-10-23 13:52:20 transreid.train INFO: Epoch[30] Iter[80/186] Loss: 0.334, Acc: 0.971, Base Lr: 1.71e-04
+2025-10-23 13:52:26 transreid.train INFO: Epoch[30] Iter[100/186] Loss: 0.323, Acc: 0.974, Base Lr: 1.71e-04
+2025-10-23 13:52:30 transreid.train INFO: Epoch[30] Iter[120/186] Loss: 0.307, Acc: 0.976, Base Lr: 1.71e-04
+2025-10-23 13:52:36 transreid.train INFO: Epoch[30] Iter[140/186] Loss: 0.292, Acc: 0.977, Base Lr: 1.71e-04
+2025-10-23 13:52:41 transreid.train INFO: Epoch[30] Iter[160/186] Loss: 0.277, Acc: 0.979, Base Lr: 1.71e-04
+2025-10-23 13:52:47 transreid.train INFO: Epoch[30] Iter[180/186] Loss: 0.260, Acc: 0.979, Base Lr: 1.71e-04
+2025-10-23 13:52:48 transreid.train INFO: Epoch 30 done. Time per epoch: 50.770[s] Speed: 231.9[samples/s]
+2025-10-23 13:53:20 transreid.train INFO: Validation Results - Epoch: 30
+2025-10-23 13:53:20 transreid.train INFO: mAP: 88.4%
+2025-10-23 13:53:20 transreid.train INFO: CMC curve, Rank-1  :94.8%
+2025-10-23 13:53:20 transreid.train INFO: CMC curve, Rank-5  :98.1%
+2025-10-23 13:53:20 transreid.train INFO: CMC curve, Rank-10 :98.8%
+2025-10-23 13:53:26 transreid.train INFO: Epoch[31] Iter[20/186] Loss: 0.372, Acc: 0.963, Base Lr: 1.69e-04
+2025-10-23 13:53:32 transreid.train INFO: Epoch[31] Iter[40/186] Loss: 0.339, Acc: 0.970, Base Lr: 1.69e-04
+2025-10-23 13:53:37 transreid.train INFO: Epoch[31] Iter[60/186] Loss: 0.319, Acc: 0.975, Base Lr: 1.69e-04
+2025-10-23 13:53:43 transreid.train INFO: Epoch[31] Iter[80/186] Loss: 0.304, Acc: 0.976, Base Lr: 1.69e-04
+2025-10-23 13:53:49 transreid.train INFO: Epoch[31] Iter[100/186] Loss: 0.289, Acc: 0.976, Base Lr: 1.69e-04
+2025-10-23 13:53:55 transreid.train INFO: Epoch[31] Iter[120/186] Loss: 0.274, Acc: 0.978, Base Lr: 1.69e-04
+2025-10-23 13:54:00 transreid.train INFO: Epoch[31] Iter[140/186] Loss: 0.257, Acc: 0.980, Base Lr: 1.69e-04
+2025-10-23 13:54:06 transreid.train INFO: Epoch[31] Iter[160/186] Loss: 0.243, Acc: 0.981, Base Lr: 1.69e-04
+2025-10-23 13:54:12 transreid.train INFO: Epoch[31] Iter[180/186] Loss: 0.232, Acc: 0.982, Base Lr: 1.69e-04
+2025-10-23 13:54:12 transreid.train INFO: Epoch 31 done. Time per epoch: 52.428[s] Speed: 223.4[samples/s]
+2025-10-23 13:54:19 transreid.train INFO: Epoch[32] Iter[20/186] Loss: 0.303, Acc: 0.980, Base Lr: 1.67e-04
+2025-10-23 13:54:24 transreid.train INFO: Epoch[32] Iter[40/186] Loss: 0.295, Acc: 0.975, Base Lr: 1.67e-04
+2025-10-23 13:54:30 transreid.train INFO: Epoch[32] Iter[60/186] Loss: 0.285, Acc: 0.977, Base Lr: 1.67e-04
+2025-10-23 13:54:36 transreid.train INFO: Epoch[32] Iter[80/186] Loss: 0.271, Acc: 0.977, Base Lr: 1.67e-04
+2025-10-23 13:54:41 transreid.train INFO: Epoch[32] Iter[100/186] Loss: 0.254, Acc: 0.980, Base Lr: 1.67e-04
+2025-10-23 13:54:45 transreid.train INFO: Epoch[32] Iter[120/186] Loss: 0.243, Acc: 0.979, Base Lr: 1.67e-04
+2025-10-23 13:54:51 transreid.train INFO: Epoch[32] Iter[140/186] Loss: 0.228, Acc: 0.981, Base Lr: 1.67e-04
+2025-10-23 13:54:57 transreid.train INFO: Epoch[32] Iter[160/186] Loss: 0.217, Acc: 0.982, Base Lr: 1.67e-04
+2025-10-23 13:55:02 transreid.train INFO: Epoch[32] Iter[180/186] Loss: 0.209, Acc: 0.983, Base Lr: 1.67e-04
+2025-10-23 13:55:04 transreid.train INFO: Epoch 32 done. Time per epoch: 51.126[s] Speed: 230.3[samples/s]
+2025-10-23 13:55:10 transreid.train INFO: Epoch[33] Iter[20/186] Loss: 0.260, Acc: 0.980, Base Lr: 1.65e-04
+2025-10-23 13:55:15 transreid.train INFO: Epoch[33] Iter[40/186] Loss: 0.260, Acc: 0.983, Base Lr: 1.65e-04
+2025-10-23 13:55:21 transreid.train INFO: Epoch[33] Iter[60/186] Loss: 0.251, Acc: 0.982, Base Lr: 1.65e-04
+2025-10-23 13:55:27 transreid.train INFO: Epoch[33] Iter[80/186] Loss: 0.239, Acc: 0.983, Base Lr: 1.65e-04
+2025-10-23 13:55:32 transreid.train INFO: Epoch[33] Iter[100/186] Loss: 0.229, Acc: 0.983, Base Lr: 1.65e-04
+2025-10-23 13:55:38 transreid.train INFO: Epoch[33] Iter[120/186] Loss: 0.222, Acc: 0.983, Base Lr: 1.65e-04
+2025-10-23 13:55:44 transreid.train INFO: Epoch[33] Iter[140/186] Loss: 0.211, Acc: 0.984, Base Lr: 1.65e-04
+2025-10-23 13:55:49 transreid.train INFO: Epoch[33] Iter[160/186] Loss: 0.201, Acc: 0.985, Base Lr: 1.65e-04
+2025-10-23 13:55:55 transreid.train INFO: Epoch[33] Iter[180/186] Loss: 0.190, Acc: 0.986, Base Lr: 1.65e-04
+2025-10-23 13:55:56 transreid.train INFO: Epoch 33 done. Time per epoch: 52.236[s] Speed: 225.4[samples/s]
+2025-10-23 13:56:02 transreid.train INFO: Epoch[34] Iter[20/186] Loss: 0.250, Acc: 0.977, Base Lr: 1.63e-04
+2025-10-23 13:56:08 transreid.train INFO: Epoch[34] Iter[40/186] Loss: 0.226, Acc: 0.979, Base Lr: 1.63e-04
+2025-10-23 13:56:13 transreid.train INFO: Epoch[34] Iter[60/186] Loss: 0.218, Acc: 0.980, Base Lr: 1.63e-04
+2025-10-23 13:56:19 transreid.train INFO: Epoch[34] Iter[80/186] Loss: 0.214, Acc: 0.981, Base Lr: 1.63e-04
+2025-10-23 13:56:25 transreid.train INFO: Epoch[34] Iter[100/186] Loss: 0.210, Acc: 0.982, Base Lr: 1.63e-04
+2025-10-23 13:56:30 transreid.train INFO: Epoch[34] Iter[120/186] Loss: 0.200, Acc: 0.983, Base Lr: 1.63e-04
+2025-10-23 13:56:36 transreid.train INFO: Epoch[34] Iter[140/186] Loss: 0.193, Acc: 0.983, Base Lr: 1.63e-04
+2025-10-23 13:56:42 transreid.train INFO: Epoch[34] Iter[160/186] Loss: 0.185, Acc: 0.984, Base Lr: 1.63e-04
+2025-10-23 13:56:47 transreid.train INFO: Epoch[34] Iter[180/186] Loss: 0.178, Acc: 0.985, Base Lr: 1.63e-04
+2025-10-23 13:56:48 transreid.train INFO: Epoch 34 done. Time per epoch: 52.336[s] Speed: 223.8[samples/s]
+2025-10-23 13:56:54 transreid.train INFO: Epoch[35] Iter[20/186] Loss: 0.219, Acc: 0.981, Base Lr: 1.61e-04
+2025-10-23 13:56:59 transreid.train INFO: Epoch[35] Iter[40/186] Loss: 0.207, Acc: 0.982, Base Lr: 1.61e-04
+2025-10-23 13:57:04 transreid.train INFO: Epoch[35] Iter[60/186] Loss: 0.198, Acc: 0.982, Base Lr: 1.61e-04
+2025-10-23 13:57:10 transreid.train INFO: Epoch[35] Iter[80/186] Loss: 0.185, Acc: 0.985, Base Lr: 1.61e-04
+2025-10-23 13:57:16 transreid.train INFO: Epoch[35] Iter[100/186] Loss: 0.180, Acc: 0.984, Base Lr: 1.61e-04
+2025-10-23 13:57:21 transreid.train INFO: Epoch[35] Iter[120/186] Loss: 0.172, Acc: 0.986, Base Lr: 1.61e-04
+2025-10-23 13:57:27 transreid.train INFO: Epoch[35] Iter[140/186] Loss: 0.163, Acc: 0.987, Base Lr: 1.61e-04
+2025-10-23 13:57:32 transreid.train INFO: Epoch[35] Iter[160/186] Loss: 0.156, Acc: 0.988, Base Lr: 1.61e-04
+2025-10-23 13:57:38 transreid.train INFO: Epoch[35] Iter[180/186] Loss: 0.149, Acc: 0.988, Base Lr: 1.61e-04
+2025-10-23 13:57:39 transreid.train INFO: Epoch 35 done. Time per epoch: 50.838[s] Speed: 230.4[samples/s]
+2025-10-23 13:57:45 transreid.train INFO: Epoch[36] Iter[20/186] Loss: 0.207, Acc: 0.980, Base Lr: 1.59e-04
+2025-10-23 13:57:51 transreid.train INFO: Epoch[36] Iter[40/186] Loss: 0.188, Acc: 0.982, Base Lr: 1.59e-04
+2025-10-23 13:57:56 transreid.train INFO: Epoch[36] Iter[60/186] Loss: 0.177, Acc: 0.984, Base Lr: 1.59e-04
+2025-10-23 13:58:02 transreid.train INFO: Epoch[36] Iter[80/186] Loss: 0.166, Acc: 0.985, Base Lr: 1.59e-04
+2025-10-23 13:58:08 transreid.train INFO: Epoch[36] Iter[100/186] Loss: 0.160, Acc: 0.985, Base Lr: 1.59e-04
+2025-10-23 13:58:14 transreid.train INFO: Epoch[36] Iter[120/186] Loss: 0.156, Acc: 0.986, Base Lr: 1.59e-04
+2025-10-23 13:58:19 transreid.train INFO: Epoch[36] Iter[140/186] Loss: 0.148, Acc: 0.987, Base Lr: 1.59e-04
+2025-10-23 13:58:25 transreid.train INFO: Epoch[36] Iter[160/186] Loss: 0.147, Acc: 0.987, Base Lr: 1.59e-04
+2025-10-23 13:58:30 transreid.train INFO: Epoch[36] Iter[180/186] Loss: 0.139, Acc: 0.987, Base Lr: 1.59e-04
+2025-10-23 13:58:31 transreid.train INFO: Epoch 36 done. Time per epoch: 52.371[s] Speed: 223.6[samples/s]
+2025-10-23 13:58:38 transreid.train INFO: Epoch[37] Iter[20/186] Loss: 0.187, Acc: 0.984, Base Lr: 1.57e-04
+2025-10-23 13:58:43 transreid.train INFO: Epoch[37] Iter[40/186] Loss: 0.175, Acc: 0.986, Base Lr: 1.57e-04
+2025-10-23 13:58:49 transreid.train INFO: Epoch[37] Iter[60/186] Loss: 0.171, Acc: 0.986, Base Lr: 1.57e-04
+2025-10-23 13:58:55 transreid.train INFO: Epoch[37] Iter[80/186] Loss: 0.161, Acc: 0.987, Base Lr: 1.57e-04
+2025-10-23 13:59:00 transreid.train INFO: Epoch[37] Iter[100/186] Loss: 0.151, Acc: 0.987, Base Lr: 1.57e-04
+2025-10-23 13:59:06 transreid.train INFO: Epoch[37] Iter[120/186] Loss: 0.145, Acc: 0.988, Base Lr: 1.57e-04
+2025-10-23 13:59:12 transreid.train INFO: Epoch[37] Iter[140/186] Loss: 0.141, Acc: 0.988, Base Lr: 1.57e-04
+2025-10-23 13:59:16 transreid.train INFO: Epoch[37] Iter[160/186] Loss: 0.134, Acc: 0.988, Base Lr: 1.57e-04
+2025-10-23 13:59:22 transreid.train INFO: Epoch[37] Iter[180/186] Loss: 0.126, Acc: 0.989, Base Lr: 1.57e-04
+2025-10-23 13:59:23 transreid.train INFO: Epoch 37 done. Time per epoch: 51.451[s] Speed: 228.9[samples/s]
+2025-10-23 13:59:29 transreid.train INFO: Epoch[38] Iter[20/186] Loss: 0.166, Acc: 0.988, Base Lr: 1.55e-04
+2025-10-23 13:59:35 transreid.train INFO: Epoch[38] Iter[40/186] Loss: 0.155, Acc: 0.991, Base Lr: 1.55e-04
+2025-10-23 13:59:40 transreid.train INFO: Epoch[38] Iter[60/186] Loss: 0.151, Acc: 0.991, Base Lr: 1.55e-04
+2025-10-23 13:59:46 transreid.train INFO: Epoch[38] Iter[80/186] Loss: 0.148, Acc: 0.990, Base Lr: 1.55e-04
+2025-10-23 13:59:52 transreid.train INFO: Epoch[38] Iter[100/186] Loss: 0.140, Acc: 0.991, Base Lr: 1.55e-04
+2025-10-23 13:59:57 transreid.train INFO: Epoch[38] Iter[120/186] Loss: 0.135, Acc: 0.991, Base Lr: 1.55e-04
+2025-10-23 14:00:03 transreid.train INFO: Epoch[38] Iter[140/186] Loss: 0.127, Acc: 0.992, Base Lr: 1.55e-04
+2025-10-23 14:00:08 transreid.train INFO: Epoch[38] Iter[160/186] Loss: 0.121, Acc: 0.992, Base Lr: 1.55e-04
+2025-10-23 14:00:14 transreid.train INFO: Epoch[38] Iter[180/186] Loss: 0.118, Acc: 0.992, Base Lr: 1.55e-04
+2025-10-23 14:00:15 transreid.train INFO: Epoch 38 done. Time per epoch: 52.233[s] Speed: 225.5[samples/s]
+2025-10-23 14:00:21 transreid.train INFO: Epoch[39] Iter[20/186] Loss: 0.158, Acc: 0.987, Base Lr: 1.52e-04
+2025-10-23 14:00:27 transreid.train INFO: Epoch[39] Iter[40/186] Loss: 0.144, Acc: 0.989, Base Lr: 1.52e-04
+2025-10-23 14:00:33 transreid.train INFO: Epoch[39] Iter[60/186] Loss: 0.140, Acc: 0.988, Base Lr: 1.52e-04
+2025-10-23 14:00:38 transreid.train INFO: Epoch[39] Iter[80/186] Loss: 0.137, Acc: 0.988, Base Lr: 1.52e-04
+2025-10-23 14:00:44 transreid.train INFO: Epoch[39] Iter[100/186] Loss: 0.132, Acc: 0.989, Base Lr: 1.52e-04
+2025-10-23 14:00:49 transreid.train INFO: Epoch[39] Iter[120/186] Loss: 0.128, Acc: 0.990, Base Lr: 1.52e-04
+2025-10-23 14:00:55 transreid.train INFO: Epoch[39] Iter[140/186] Loss: 0.122, Acc: 0.990, Base Lr: 1.52e-04
+2025-10-23 14:01:01 transreid.train INFO: Epoch[39] Iter[160/186] Loss: 0.116, Acc: 0.991, Base Lr: 1.52e-04
+2025-10-23 14:01:06 transreid.train INFO: Epoch[39] Iter[180/186] Loss: 0.112, Acc: 0.991, Base Lr: 1.52e-04
+2025-10-23 14:01:07 transreid.train INFO: Epoch 39 done. Time per epoch: 52.133[s] Speed: 224.7[samples/s]
+2025-10-23 14:01:13 transreid.train INFO: Epoch[40] Iter[20/186] Loss: 0.122, Acc: 0.991, Base Lr: 1.50e-04
+2025-10-23 14:01:19 transreid.train INFO: Epoch[40] Iter[40/186] Loss: 0.119, Acc: 0.990, Base Lr: 1.50e-04
+2025-10-23 14:01:25 transreid.train INFO: Epoch[40] Iter[60/186] Loss: 0.121, Acc: 0.989, Base Lr: 1.50e-04
+2025-10-23 14:01:29 transreid.train INFO: Epoch[40] Iter[80/186] Loss: 0.120, Acc: 0.989, Base Lr: 1.50e-04
+2025-10-23 14:01:35 transreid.train INFO: Epoch[40] Iter[100/186] Loss: 0.114, Acc: 0.991, Base Lr: 1.50e-04
+2025-10-23 14:01:41 transreid.train INFO: Epoch[40] Iter[120/186] Loss: 0.110, Acc: 0.992, Base Lr: 1.50e-04
+2025-10-23 14:01:46 transreid.train INFO: Epoch[40] Iter[140/186] Loss: 0.109, Acc: 0.991, Base Lr: 1.50e-04
+2025-10-23 14:01:52 transreid.train INFO: Epoch[40] Iter[160/186] Loss: 0.105, Acc: 0.991, Base Lr: 1.50e-04
+2025-10-23 14:01:58 transreid.train INFO: Epoch[40] Iter[180/186] Loss: 0.102, Acc: 0.992, Base Lr: 1.50e-04
+2025-10-23 14:01:59 transreid.train INFO: Epoch 40 done. Time per epoch: 51.609[s] Speed: 228.2[samples/s]
+2025-10-23 14:02:31 transreid.train INFO: Validation Results - Epoch: 40
+2025-10-23 14:02:31 transreid.train INFO: mAP: 87.8%
+2025-10-23 14:02:31 transreid.train INFO: CMC curve, Rank-1  :94.6%
+2025-10-23 14:02:31 transreid.train INFO: CMC curve, Rank-5  :98.0%
+2025-10-23 14:02:31 transreid.train INFO: CMC curve, Rank-10 :98.7%
+2025-10-23 14:02:38 transreid.train INFO: Epoch[41] Iter[20/186] Loss: 0.137, Acc: 0.985, Base Lr: 1.48e-04
+2025-10-23 14:02:43 transreid.train INFO: Epoch[41] Iter[40/186] Loss: 0.131, Acc: 0.987, Base Lr: 1.48e-04
+2025-10-23 14:02:49 transreid.train INFO: Epoch[41] Iter[60/186] Loss: 0.125, Acc: 0.989, Base Lr: 1.48e-04
+2025-10-23 14:02:54 transreid.train INFO: Epoch[41] Iter[80/186] Loss: 0.116, Acc: 0.990, Base Lr: 1.48e-04
+2025-10-23 14:03:00 transreid.train INFO: Epoch[41] Iter[100/186] Loss: 0.115, Acc: 0.990, Base Lr: 1.48e-04
+2025-10-23 14:03:06 transreid.train INFO: Epoch[41] Iter[120/186] Loss: 0.113, Acc: 0.990, Base Lr: 1.48e-04
+2025-10-23 14:03:11 transreid.train INFO: Epoch[41] Iter[140/186] Loss: 0.109, Acc: 0.990, Base Lr: 1.48e-04
+2025-10-23 14:03:17 transreid.train INFO: Epoch[41] Iter[160/186] Loss: 0.106, Acc: 0.991, Base Lr: 1.48e-04
+2025-10-23 14:03:23 transreid.train INFO: Epoch[41] Iter[180/186] Loss: 0.101, Acc: 0.991, Base Lr: 1.48e-04
+2025-10-23 14:03:24 transreid.train INFO: Epoch 41 done. Time per epoch: 52.526[s] Speed: 224.2[samples/s]
+2025-10-23 14:03:30 transreid.train INFO: Epoch[42] Iter[20/186] Loss: 0.131, Acc: 0.988, Base Lr: 1.46e-04
+2025-10-23 14:03:35 transreid.train INFO: Epoch[42] Iter[40/186] Loss: 0.119, Acc: 0.989, Base Lr: 1.46e-04
+2025-10-23 14:03:41 transreid.train INFO: Epoch[42] Iter[60/186] Loss: 0.110, Acc: 0.990, Base Lr: 1.46e-04
+2025-10-23 14:03:45 transreid.train INFO: Epoch[42] Iter[80/186] Loss: 0.106, Acc: 0.991, Base Lr: 1.46e-04
+2025-10-23 14:03:51 transreid.train INFO: Epoch[42] Iter[100/186] Loss: 0.102, Acc: 0.991, Base Lr: 1.46e-04
+2025-10-23 14:03:56 transreid.train INFO: Epoch[42] Iter[120/186] Loss: 0.097, Acc: 0.992, Base Lr: 1.46e-04
+2025-10-23 14:04:02 transreid.train INFO: Epoch[42] Iter[140/186] Loss: 0.095, Acc: 0.991, Base Lr: 1.46e-04
+2025-10-23 14:04:08 transreid.train INFO: Epoch[42] Iter[160/186] Loss: 0.091, Acc: 0.992, Base Lr: 1.46e-04
+2025-10-23 14:04:13 transreid.train INFO: Epoch[42] Iter[180/186] Loss: 0.088, Acc: 0.992, Base Lr: 1.46e-04
+2025-10-23 14:04:15 transreid.train INFO: Epoch 42 done. Time per epoch: 50.778[s] Speed: 231.9[samples/s]
+2025-10-23 14:04:21 transreid.train INFO: Epoch[43] Iter[20/186] Loss: 0.109, Acc: 0.987, Base Lr: 1.43e-04
+2025-10-23 14:04:26 transreid.train INFO: Epoch[43] Iter[40/186] Loss: 0.097, Acc: 0.992, Base Lr: 1.43e-04
+2025-10-23 14:04:32 transreid.train INFO: Epoch[43] Iter[60/186] Loss: 0.103, Acc: 0.990, Base Lr: 1.43e-04
+2025-10-23 14:04:37 transreid.train INFO: Epoch[43] Iter[80/186] Loss: 0.100, Acc: 0.991, Base Lr: 1.43e-04
+2025-10-23 14:04:43 transreid.train INFO: Epoch[43] Iter[100/186] Loss: 0.095, Acc: 0.991, Base Lr: 1.43e-04
+2025-10-23 14:04:49 transreid.train INFO: Epoch[43] Iter[120/186] Loss: 0.093, Acc: 0.991, Base Lr: 1.43e-04
+2025-10-23 14:04:54 transreid.train INFO: Epoch[43] Iter[140/186] Loss: 0.088, Acc: 0.993, Base Lr: 1.43e-04
+2025-10-23 14:05:00 transreid.train INFO: Epoch[43] Iter[160/186] Loss: 0.087, Acc: 0.993, Base Lr: 1.43e-04
+2025-10-23 14:05:06 transreid.train INFO: Epoch[43] Iter[180/186] Loss: 0.083, Acc: 0.993, Base Lr: 1.43e-04
+2025-10-23 14:05:06 transreid.train INFO: Epoch 43 done. Time per epoch: 51.871[s] Speed: 225.8[samples/s]
+2025-10-23 14:05:13 transreid.train INFO: Epoch[44] Iter[20/186] Loss: 0.095, Acc: 0.995, Base Lr: 1.41e-04
+2025-10-23 14:05:18 transreid.train INFO: Epoch[44] Iter[40/186] Loss: 0.093, Acc: 0.992, Base Lr: 1.41e-04
+2025-10-23 14:05:24 transreid.train INFO: Epoch[44] Iter[60/186] Loss: 0.089, Acc: 0.993, Base Lr: 1.41e-04
+2025-10-23 14:05:30 transreid.train INFO: Epoch[44] Iter[80/186] Loss: 0.085, Acc: 0.995, Base Lr: 1.41e-04
+2025-10-23 14:05:35 transreid.train INFO: Epoch[44] Iter[100/186] Loss: 0.084, Acc: 0.994, Base Lr: 1.41e-04
+2025-10-23 14:05:41 transreid.train INFO: Epoch[44] Iter[120/186] Loss: 0.084, Acc: 0.994, Base Lr: 1.41e-04
+2025-10-23 14:05:47 transreid.train INFO: Epoch[44] Iter[140/186] Loss: 0.082, Acc: 0.994, Base Lr: 1.41e-04
+2025-10-23 14:05:52 transreid.train INFO: Epoch[44] Iter[160/186] Loss: 0.079, Acc: 0.994, Base Lr: 1.41e-04
+2025-10-23 14:05:57 transreid.train INFO: Epoch[44] Iter[180/186] Loss: 0.077, Acc: 0.994, Base Lr: 1.41e-04
+2025-10-23 14:05:58 transreid.train INFO: Epoch 44 done. Time per epoch: 51.111[s] Speed: 230.4[samples/s]
+2025-10-23 14:06:04 transreid.train INFO: Epoch[45] Iter[20/186] Loss: 0.094, Acc: 0.992, Base Lr: 1.38e-04
+2025-10-23 14:06:09 transreid.train INFO: Epoch[45] Iter[40/186] Loss: 0.085, Acc: 0.995, Base Lr: 1.38e-04
+2025-10-23 14:06:15 transreid.train INFO: Epoch[45] Iter[60/186] Loss: 0.088, Acc: 0.994, Base Lr: 1.38e-04
+2025-10-23 14:06:21 transreid.train INFO: Epoch[45] Iter[80/186] Loss: 0.082, Acc: 0.995, Base Lr: 1.38e-04
+2025-10-23 14:06:26 transreid.train INFO: Epoch[45] Iter[100/186] Loss: 0.077, Acc: 0.995, Base Lr: 1.38e-04
+2025-10-23 14:06:32 transreid.train INFO: Epoch[45] Iter[120/186] Loss: 0.078, Acc: 0.995, Base Lr: 1.38e-04
+2025-10-23 14:06:38 transreid.train INFO: Epoch[45] Iter[140/186] Loss: 0.079, Acc: 0.994, Base Lr: 1.38e-04
+2025-10-23 14:06:43 transreid.train INFO: Epoch[45] Iter[160/186] Loss: 0.075, Acc: 0.995, Base Lr: 1.38e-04
+2025-10-23 14:06:49 transreid.train INFO: Epoch[45] Iter[180/186] Loss: 0.073, Acc: 0.995, Base Lr: 1.38e-04
+2025-10-23 14:06:50 transreid.train INFO: Epoch 45 done. Time per epoch: 52.201[s] Speed: 224.4[samples/s]
+2025-10-23 14:06:56 transreid.train INFO: Epoch[46] Iter[20/186] Loss: 0.090, Acc: 0.994, Base Lr: 1.36e-04
+2025-10-23 14:07:02 transreid.train INFO: Epoch[46] Iter[40/186] Loss: 0.080, Acc: 0.995, Base Lr: 1.36e-04
+2025-10-23 14:07:07 transreid.train INFO: Epoch[46] Iter[60/186] Loss: 0.077, Acc: 0.994, Base Lr: 1.36e-04
+2025-10-23 14:07:13 transreid.train INFO: Epoch[46] Iter[80/186] Loss: 0.078, Acc: 0.995, Base Lr: 1.36e-04
+2025-10-23 14:07:19 transreid.train INFO: Epoch[46] Iter[100/186] Loss: 0.075, Acc: 0.995, Base Lr: 1.36e-04
+2025-10-23 14:07:24 transreid.train INFO: Epoch[46] Iter[120/186] Loss: 0.076, Acc: 0.995, Base Lr: 1.36e-04
+2025-10-23 14:07:30 transreid.train INFO: Epoch[46] Iter[140/186] Loss: 0.073, Acc: 0.995, Base Lr: 1.36e-04
+2025-10-23 14:07:36 transreid.train INFO: Epoch[46] Iter[160/186] Loss: 0.071, Acc: 0.995, Base Lr: 1.36e-04
+2025-10-23 14:07:41 transreid.train INFO: Epoch[46] Iter[180/186] Loss: 0.068, Acc: 0.995, Base Lr: 1.36e-04
+2025-10-23 14:07:42 transreid.train INFO: Epoch 46 done. Time per epoch: 52.011[s] Speed: 224.0[samples/s]
+2025-10-23 14:07:48 transreid.train INFO: Epoch[47] Iter[20/186] Loss: 0.091, Acc: 0.988, Base Lr: 1.34e-04
+2025-10-23 14:07:54 transreid.train INFO: Epoch[47] Iter[40/186] Loss: 0.090, Acc: 0.990, Base Lr: 1.34e-04
+2025-10-23 14:07:59 transreid.train INFO: Epoch[47] Iter[60/186] Loss: 0.084, Acc: 0.992, Base Lr: 1.34e-04
+2025-10-23 14:08:05 transreid.train INFO: Epoch[47] Iter[80/186] Loss: 0.083, Acc: 0.992, Base Lr: 1.34e-04
+2025-10-23 14:08:10 transreid.train INFO: Epoch[47] Iter[100/186] Loss: 0.082, Acc: 0.992, Base Lr: 1.34e-04
+2025-10-23 14:08:15 transreid.train INFO: Epoch[47] Iter[120/186] Loss: 0.082, Acc: 0.992, Base Lr: 1.34e-04
+2025-10-23 14:08:20 transreid.train INFO: Epoch[47] Iter[140/186] Loss: 0.080, Acc: 0.992, Base Lr: 1.34e-04
+2025-10-23 14:08:26 transreid.train INFO: Epoch[47] Iter[160/186] Loss: 0.078, Acc: 0.992, Base Lr: 1.34e-04
+2025-10-23 14:08:31 transreid.train INFO: Epoch[47] Iter[180/186] Loss: 0.077, Acc: 0.993, Base Lr: 1.34e-04
+2025-10-23 14:08:32 transreid.train INFO: Epoch 47 done. Time per epoch: 50.447[s] Speed: 232.2[samples/s]
+2025-10-23 14:08:38 transreid.train INFO: Epoch[48] Iter[20/186] Loss: 0.085, Acc: 0.993, Base Lr: 1.31e-04
+2025-10-23 14:08:44 transreid.train INFO: Epoch[48] Iter[40/186] Loss: 0.083, Acc: 0.992, Base Lr: 1.31e-04
+2025-10-23 14:08:50 transreid.train INFO: Epoch[48] Iter[60/186] Loss: 0.079, Acc: 0.992, Base Lr: 1.31e-04
+2025-10-23 14:08:55 transreid.train INFO: Epoch[48] Iter[80/186] Loss: 0.078, Acc: 0.992, Base Lr: 1.31e-04
+2025-10-23 14:09:01 transreid.train INFO: Epoch[48] Iter[100/186] Loss: 0.078, Acc: 0.992, Base Lr: 1.31e-04
+2025-10-23 14:09:07 transreid.train INFO: Epoch[48] Iter[120/186] Loss: 0.076, Acc: 0.992, Base Lr: 1.31e-04
+2025-10-23 14:09:12 transreid.train INFO: Epoch[48] Iter[140/186] Loss: 0.073, Acc: 0.993, Base Lr: 1.31e-04
+2025-10-23 14:09:18 transreid.train INFO: Epoch[48] Iter[160/186] Loss: 0.070, Acc: 0.993, Base Lr: 1.31e-04
+2025-10-23 14:09:24 transreid.train INFO: Epoch[48] Iter[180/186] Loss: 0.067, Acc: 0.993, Base Lr: 1.31e-04
+2025-10-23 14:09:25 transreid.train INFO: Epoch 48 done. Time per epoch: 52.913[s] Speed: 222.6[samples/s]
+2025-10-23 14:09:31 transreid.train INFO: Epoch[49] Iter[20/186] Loss: 0.072, Acc: 0.995, Base Lr: 1.29e-04
+2025-10-23 14:09:37 transreid.train INFO: Epoch[49] Iter[40/186] Loss: 0.069, Acc: 0.994, Base Lr: 1.29e-04
+2025-10-23 14:09:43 transreid.train INFO: Epoch[49] Iter[60/186] Loss: 0.063, Acc: 0.995, Base Lr: 1.29e-04
+2025-10-23 14:09:48 transreid.train INFO: Epoch[49] Iter[80/186] Loss: 0.065, Acc: 0.995, Base Lr: 1.29e-04
+2025-10-23 14:09:54 transreid.train INFO: Epoch[49] Iter[100/186] Loss: 0.064, Acc: 0.995, Base Lr: 1.29e-04
+2025-10-23 14:10:00 transreid.train INFO: Epoch[49] Iter[120/186] Loss: 0.061, Acc: 0.995, Base Lr: 1.29e-04
+2025-10-23 14:10:05 transreid.train INFO: Epoch[49] Iter[140/186] Loss: 0.061, Acc: 0.995, Base Lr: 1.29e-04
+2025-10-23 14:10:11 transreid.train INFO: Epoch[49] Iter[160/186] Loss: 0.059, Acc: 0.995, Base Lr: 1.29e-04
+2025-10-23 14:10:17 transreid.train INFO: Epoch[49] Iter[180/186] Loss: 0.057, Acc: 0.995, Base Lr: 1.29e-04
+2025-10-23 14:10:17 transreid.train INFO: Epoch 49 done. Time per epoch: 52.298[s] Speed: 223.9[samples/s]
+2025-10-23 14:10:24 transreid.train INFO: Epoch[50] Iter[20/186] Loss: 0.075, Acc: 0.995, Base Lr: 1.26e-04
+2025-10-23 14:10:28 transreid.train INFO: Epoch[50] Iter[40/186] Loss: 0.065, Acc: 0.996, Base Lr: 1.26e-04
+2025-10-23 14:10:33 transreid.train INFO: Epoch[50] Iter[60/186] Loss: 0.063, Acc: 0.996, Base Lr: 1.26e-04
+2025-10-23 14:10:39 transreid.train INFO: Epoch[50] Iter[80/186] Loss: 0.061, Acc: 0.996, Base Lr: 1.26e-04
+2025-10-23 14:10:45 transreid.train INFO: Epoch[50] Iter[100/186] Loss: 0.060, Acc: 0.996, Base Lr: 1.26e-04
+2025-10-23 14:10:50 transreid.train INFO: Epoch[50] Iter[120/186] Loss: 0.060, Acc: 0.995, Base Lr: 1.26e-04
+2025-10-23 14:10:56 transreid.train INFO: Epoch[50] Iter[140/186] Loss: 0.059, Acc: 0.995, Base Lr: 1.26e-04
+2025-10-23 14:11:02 transreid.train INFO: Epoch[50] Iter[160/186] Loss: 0.059, Acc: 0.995, Base Lr: 1.26e-04
+2025-10-23 14:11:07 transreid.train INFO: Epoch[50] Iter[180/186] Loss: 0.056, Acc: 0.996, Base Lr: 1.26e-04
+2025-10-23 14:11:08 transreid.train INFO: Epoch 50 done. Time per epoch: 50.718[s] Speed: 230.9[samples/s]
+2025-10-23 14:11:40 transreid.train INFO: Validation Results - Epoch: 50
+2025-10-23 14:11:40 transreid.train INFO: mAP: 88.0%
+2025-10-23 14:11:40 transreid.train INFO: CMC curve, Rank-1  :94.8%
+2025-10-23 14:11:40 transreid.train INFO: CMC curve, Rank-5  :98.0%
+2025-10-23 14:11:40 transreid.train INFO: CMC curve, Rank-10 :98.7%
+2025-10-23 14:11:46 transreid.train INFO: Epoch[51] Iter[20/186] Loss: 0.075, Acc: 0.994, Base Lr: 1.23e-04
+2025-10-23 14:11:52 transreid.train INFO: Epoch[51] Iter[40/186] Loss: 0.070, Acc: 0.993, Base Lr: 1.23e-04
+2025-10-23 14:11:58 transreid.train INFO: Epoch[51] Iter[60/186] Loss: 0.064, Acc: 0.994, Base Lr: 1.23e-04
+2025-10-23 14:12:03 transreid.train INFO: Epoch[51] Iter[80/186] Loss: 0.065, Acc: 0.994, Base Lr: 1.23e-04
+2025-10-23 14:12:09 transreid.train INFO: Epoch[51] Iter[100/186] Loss: 0.063, Acc: 0.994, Base Lr: 1.23e-04
+2025-10-23 14:12:14 transreid.train INFO: Epoch[51] Iter[120/186] Loss: 0.062, Acc: 0.994, Base Lr: 1.23e-04
+2025-10-23 14:12:20 transreid.train INFO: Epoch[51] Iter[140/186] Loss: 0.060, Acc: 0.994, Base Lr: 1.23e-04
+2025-10-23 14:12:26 transreid.train INFO: Epoch[51] Iter[160/186] Loss: 0.058, Acc: 0.994, Base Lr: 1.23e-04
+2025-10-23 14:12:31 transreid.train INFO: Epoch[51] Iter[180/186] Loss: 0.056, Acc: 0.995, Base Lr: 1.23e-04
+2025-10-23 14:12:32 transreid.train INFO: Epoch 51 done. Time per epoch: 52.244[s] Speed: 224.2[samples/s]
+2025-10-23 14:12:38 transreid.train INFO: Epoch[52] Iter[20/186] Loss: 0.099, Acc: 0.991, Base Lr: 1.21e-04
+2025-10-23 14:12:43 transreid.train INFO: Epoch[52] Iter[40/186] Loss: 0.081, Acc: 0.994, Base Lr: 1.21e-04
+2025-10-23 14:12:49 transreid.train INFO: Epoch[52] Iter[60/186] Loss: 0.071, Acc: 0.995, Base Lr: 1.21e-04
+2025-10-23 14:12:56 transreid.train INFO: Epoch[52] Iter[80/186] Loss: 0.067, Acc: 0.995, Base Lr: 1.21e-04
+2025-10-23 14:13:03 transreid.train INFO: Epoch[52] Iter[100/186] Loss: 0.063, Acc: 0.995, Base Lr: 1.21e-04
+2025-10-23 14:13:09 transreid.train INFO: Epoch[52] Iter[120/186] Loss: 0.060, Acc: 0.996, Base Lr: 1.21e-04
+2025-10-23 14:13:16 transreid.train INFO: Epoch[52] Iter[140/186] Loss: 0.058, Acc: 0.995, Base Lr: 1.21e-04
+2025-10-23 14:13:22 transreid.train INFO: Epoch[52] Iter[160/186] Loss: 0.058, Acc: 0.995, Base Lr: 1.21e-04
+2025-10-23 14:13:29 transreid.train INFO: Epoch[52] Iter[180/186] Loss: 0.056, Acc: 0.995, Base Lr: 1.21e-04
+2025-10-23 14:13:30 transreid.train INFO: Epoch 52 done. Time per epoch: 57.595[s] Speed: 203.4[samples/s]
+2025-10-23 14:13:37 transreid.train INFO: Epoch[53] Iter[20/186] Loss: 0.059, Acc: 0.997, Base Lr: 1.18e-04
+2025-10-23 14:13:43 transreid.train INFO: Epoch[53] Iter[40/186] Loss: 0.066, Acc: 0.994, Base Lr: 1.18e-04
+2025-10-23 14:13:50 transreid.train INFO: Epoch[53] Iter[60/186] Loss: 0.067, Acc: 0.993, Base Lr: 1.18e-04
+2025-10-23 14:13:56 transreid.train INFO: Epoch[53] Iter[80/186] Loss: 0.065, Acc: 0.993, Base Lr: 1.18e-04
+2025-10-23 14:14:03 transreid.train INFO: Epoch[53] Iter[100/186] Loss: 0.064, Acc: 0.993, Base Lr: 1.18e-04
+2025-10-23 14:14:09 transreid.train INFO: Epoch[53] Iter[120/186] Loss: 0.064, Acc: 0.993, Base Lr: 1.18e-04
+2025-10-23 14:14:16 transreid.train INFO: Epoch[53] Iter[140/186] Loss: 0.062, Acc: 0.993, Base Lr: 1.18e-04
+2025-10-23 14:14:22 transreid.train INFO: Epoch[53] Iter[160/186] Loss: 0.061, Acc: 0.993, Base Lr: 1.18e-04
+2025-10-23 14:14:29 transreid.train INFO: Epoch[53] Iter[180/186] Loss: 0.060, Acc: 0.994, Base Lr: 1.18e-04
+2025-10-23 14:14:30 transreid.train INFO: Epoch 53 done. Time per epoch: 59.802[s] Speed: 195.8[samples/s]
+2025-10-23 14:14:37 transreid.train INFO: Epoch[54] Iter[20/186] Loss: 0.061, Acc: 0.991, Base Lr: 1.16e-04
+2025-10-23 14:14:44 transreid.train INFO: Epoch[54] Iter[40/186] Loss: 0.066, Acc: 0.993, Base Lr: 1.16e-04
+2025-10-23 14:14:47 transreid.train INFO: Epoch[54] Iter[60/186] Loss: 0.059, Acc: 0.995, Base Lr: 1.16e-04
+2025-10-23 14:14:50 transreid.train INFO: Epoch[54] Iter[80/186] Loss: 0.059, Acc: 0.994, Base Lr: 1.16e-04
+2025-10-23 14:14:53 transreid.train INFO: Epoch[54] Iter[100/186] Loss: 0.058, Acc: 0.993, Base Lr: 1.16e-04
+2025-10-23 14:14:57 transreid.train INFO: Epoch[54] Iter[120/186] Loss: 0.056, Acc: 0.994, Base Lr: 1.16e-04
+2025-10-23 14:15:00 transreid.train INFO: Epoch[54] Iter[140/186] Loss: 0.053, Acc: 0.994, Base Lr: 1.16e-04
+2025-10-23 14:15:03 transreid.train INFO: Epoch[54] Iter[160/186] Loss: 0.052, Acc: 0.994, Base Lr: 1.16e-04
+2025-10-23 14:15:06 transreid.train INFO: Epoch[54] Iter[180/186] Loss: 0.049, Acc: 0.995, Base Lr: 1.16e-04
+2025-10-23 14:15:07 transreid.train INFO: Epoch 54 done. Time per epoch: 37.302[s] Speed: 317.4[samples/s]
+2025-10-23 14:15:11 transreid.train INFO: Epoch[55] Iter[20/186] Loss: 0.055, Acc: 0.996, Base Lr: 1.13e-04
+2025-10-23 14:15:14 transreid.train INFO: Epoch[55] Iter[40/186] Loss: 0.054, Acc: 0.995, Base Lr: 1.13e-04
+2025-10-23 14:15:17 transreid.train INFO: Epoch[55] Iter[60/186] Loss: 0.059, Acc: 0.993, Base Lr: 1.13e-04
+2025-10-23 14:15:20 transreid.train INFO: Epoch[55] Iter[80/186] Loss: 0.056, Acc: 0.995, Base Lr: 1.13e-04
+2025-10-23 14:15:24 transreid.train INFO: Epoch[55] Iter[100/186] Loss: 0.054, Acc: 0.995, Base Lr: 1.13e-04
+2025-10-23 14:15:27 transreid.train INFO: Epoch[55] Iter[120/186] Loss: 0.052, Acc: 0.995, Base Lr: 1.13e-04
+2025-10-23 14:15:30 transreid.train INFO: Epoch[55] Iter[140/186] Loss: 0.051, Acc: 0.995, Base Lr: 1.13e-04
+2025-10-23 14:15:33 transreid.train INFO: Epoch[55] Iter[160/186] Loss: 0.049, Acc: 0.995, Base Lr: 1.13e-04
+2025-10-23 14:15:36 transreid.train INFO: Epoch[55] Iter[180/186] Loss: 0.049, Acc: 0.996, Base Lr: 1.13e-04
+2025-10-23 14:15:37 transreid.train INFO: Epoch 55 done. Time per epoch: 29.881[s] Speed: 392.0[samples/s]
+2025-10-23 14:15:41 transreid.train INFO: Epoch[56] Iter[20/186] Loss: 0.072, Acc: 0.995, Base Lr: 1.11e-04
+2025-10-23 14:15:44 transreid.train INFO: Epoch[56] Iter[40/186] Loss: 0.057, Acc: 0.997, Base Lr: 1.11e-04
+2025-10-23 14:15:47 transreid.train INFO: Epoch[56] Iter[60/186] Loss: 0.064, Acc: 0.995, Base Lr: 1.11e-04
+2025-10-23 14:15:50 transreid.train INFO: Epoch[56] Iter[80/186] Loss: 0.060, Acc: 0.995, Base Lr: 1.11e-04
+2025-10-23 14:15:53 transreid.train INFO: Epoch[56] Iter[100/186] Loss: 0.059, Acc: 0.995, Base Lr: 1.11e-04
+2025-10-23 14:15:56 transreid.train INFO: Epoch[56] Iter[120/186] Loss: 0.057, Acc: 0.995, Base Lr: 1.11e-04
+2025-10-23 14:16:00 transreid.train INFO: Epoch[56] Iter[140/186] Loss: 0.054, Acc: 0.995, Base Lr: 1.11e-04
+2025-10-23 14:16:03 transreid.train INFO: Epoch[56] Iter[160/186] Loss: 0.050, Acc: 0.996, Base Lr: 1.11e-04
+2025-10-23 14:16:06 transreid.train INFO: Epoch[56] Iter[180/186] Loss: 0.050, Acc: 0.995, Base Lr: 1.11e-04
+2025-10-23 14:16:07 transreid.train INFO: Epoch 56 done. Time per epoch: 29.910[s] Speed: 393.7[samples/s]
+2025-10-23 14:16:11 transreid.train INFO: Epoch[57] Iter[20/186] Loss: 0.049, Acc: 0.995, Base Lr: 1.08e-04
+2025-10-23 14:16:14 transreid.train INFO: Epoch[57] Iter[40/186] Loss: 0.049, Acc: 0.995, Base Lr: 1.08e-04
+2025-10-23 14:16:17 transreid.train INFO: Epoch[57] Iter[60/186] Loss: 0.046, Acc: 0.996, Base Lr: 1.08e-04
+2025-10-23 14:16:20 transreid.train INFO: Epoch[57] Iter[80/186] Loss: 0.044, Acc: 0.996, Base Lr: 1.08e-04
+2025-10-23 14:16:23 transreid.train INFO: Epoch[57] Iter[100/186] Loss: 0.043, Acc: 0.996, Base Lr: 1.08e-04
+2025-10-23 14:16:27 transreid.train INFO: Epoch[57] Iter[120/186] Loss: 0.043, Acc: 0.996, Base Lr: 1.08e-04
+2025-10-23 14:16:30 transreid.train INFO: Epoch[57] Iter[140/186] Loss: 0.044, Acc: 0.996, Base Lr: 1.08e-04
+2025-10-23 14:16:34 transreid.train INFO: Epoch[57] Iter[160/186] Loss: 0.042, Acc: 0.996, Base Lr: 1.08e-04
+2025-10-23 14:16:37 transreid.train INFO: Epoch[57] Iter[180/186] Loss: 0.040, Acc: 0.996, Base Lr: 1.08e-04
+2025-10-23 14:16:38 transreid.train INFO: Epoch 57 done. Time per epoch: 30.925[s] Speed: 378.7[samples/s]
+2025-10-23 14:16:41 transreid.train INFO: Epoch[58] Iter[20/186] Loss: 0.046, Acc: 0.994, Base Lr: 1.05e-04
+2025-10-23 14:16:45 transreid.train INFO: Epoch[58] Iter[40/186] Loss: 0.045, Acc: 0.994, Base Lr: 1.05e-04
+2025-10-23 14:16:48 transreid.train INFO: Epoch[58] Iter[60/186] Loss: 0.048, Acc: 0.994, Base Lr: 1.05e-04
+2025-10-23 14:16:51 transreid.train INFO: Epoch[58] Iter[80/186] Loss: 0.045, Acc: 0.995, Base Lr: 1.05e-04
+2025-10-23 14:16:54 transreid.train INFO: Epoch[58] Iter[100/186] Loss: 0.046, Acc: 0.995, Base Lr: 1.05e-04
+2025-10-23 14:16:57 transreid.train INFO: Epoch[58] Iter[120/186] Loss: 0.045, Acc: 0.995, Base Lr: 1.05e-04
+2025-10-23 14:17:01 transreid.train INFO: Epoch[58] Iter[140/186] Loss: 0.043, Acc: 0.996, Base Lr: 1.05e-04
+2025-10-23 14:17:04 transreid.train INFO: Epoch[58] Iter[160/186] Loss: 0.042, Acc: 0.996, Base Lr: 1.05e-04
+2025-10-23 14:17:07 transreid.train INFO: Epoch[58] Iter[180/186] Loss: 0.040, Acc: 0.996, Base Lr: 1.05e-04
+2025-10-23 14:17:08 transreid.train INFO: Epoch 58 done. Time per epoch: 30.582[s] Speed: 383.0[samples/s]
+2025-10-23 14:17:14 transreid.train INFO: Epoch[59] Iter[20/186] Loss: 0.046, Acc: 0.996, Base Lr: 1.03e-04
+2025-10-23 14:17:20 transreid.train INFO: Epoch[59] Iter[40/186] Loss: 0.042, Acc: 0.996, Base Lr: 1.03e-04
+2025-10-23 14:17:26 transreid.train INFO: Epoch[59] Iter[60/186] Loss: 0.042, Acc: 0.995, Base Lr: 1.03e-04
+2025-10-23 14:17:32 transreid.train INFO: Epoch[59] Iter[80/186] Loss: 0.043, Acc: 0.995, Base Lr: 1.03e-04
+2025-10-23 14:17:37 transreid.train INFO: Epoch[59] Iter[100/186] Loss: 0.041, Acc: 0.996, Base Lr: 1.03e-04
+2025-10-23 14:17:43 transreid.train INFO: Epoch[59] Iter[120/186] Loss: 0.039, Acc: 0.996, Base Lr: 1.03e-04
+2025-10-23 14:17:48 transreid.train INFO: Epoch[59] Iter[140/186] Loss: 0.039, Acc: 0.996, Base Lr: 1.03e-04
+2025-10-23 14:17:54 transreid.train INFO: Epoch[59] Iter[160/186] Loss: 0.039, Acc: 0.996, Base Lr: 1.03e-04
+2025-10-23 14:18:00 transreid.train INFO: Epoch[59] Iter[180/186] Loss: 0.039, Acc: 0.996, Base Lr: 1.03e-04
+2025-10-23 14:18:01 transreid.train INFO: Epoch 59 done. Time per epoch: 52.345[s] Speed: 223.7[samples/s]
+2025-10-23 14:18:07 transreid.train INFO: Epoch[60] Iter[20/186] Loss: 0.052, Acc: 0.995, Base Lr: 1.00e-04
+2025-10-23 14:18:12 transreid.train INFO: Epoch[60] Iter[40/186] Loss: 0.049, Acc: 0.995, Base Lr: 1.00e-04
+2025-10-23 14:18:18 transreid.train INFO: Epoch[60] Iter[60/186] Loss: 0.050, Acc: 0.995, Base Lr: 1.00e-04
+2025-10-23 14:18:24 transreid.train INFO: Epoch[60] Iter[80/186] Loss: 0.050, Acc: 0.995, Base Lr: 1.00e-04
+2025-10-23 14:18:29 transreid.train INFO: Epoch[60] Iter[100/186] Loss: 0.046, Acc: 0.996, Base Lr: 1.00e-04
+2025-10-23 14:18:35 transreid.train INFO: Epoch[60] Iter[120/186] Loss: 0.046, Acc: 0.996, Base Lr: 1.00e-04
+2025-10-23 14:18:41 transreid.train INFO: Epoch[60] Iter[140/186] Loss: 0.045, Acc: 0.996, Base Lr: 1.00e-04
+2025-10-23 14:18:46 transreid.train INFO: Epoch[60] Iter[160/186] Loss: 0.044, Acc: 0.996, Base Lr: 1.00e-04
+2025-10-23 14:18:52 transreid.train INFO: Epoch[60] Iter[180/186] Loss: 0.041, Acc: 0.997, Base Lr: 1.00e-04
+2025-10-23 14:18:53 transreid.train INFO: Epoch 60 done. Time per epoch: 52.516[s] Speed: 224.2[samples/s]
+2025-10-23 14:19:26 transreid.train INFO: Validation Results - Epoch: 60
+2025-10-23 14:19:26 transreid.train INFO: mAP: 87.9%
+2025-10-23 14:19:26 transreid.train INFO: CMC curve, Rank-1  :94.8%
+2025-10-23 14:19:26 transreid.train INFO: CMC curve, Rank-5  :98.2%
+2025-10-23 14:19:26 transreid.train INFO: CMC curve, Rank-10 :98.8%
+2025-10-23 14:19:32 transreid.train INFO: Epoch[61] Iter[20/186] Loss: 0.031, Acc: 0.998, Base Lr: 9.76e-05
+2025-10-23 14:19:38 transreid.train INFO: Epoch[61] Iter[40/186] Loss: 0.031, Acc: 0.999, Base Lr: 9.76e-05
+2025-10-23 14:19:44 transreid.train INFO: Epoch[61] Iter[60/186] Loss: 0.038, Acc: 0.998, Base Lr: 9.76e-05
+2025-10-23 14:19:49 transreid.train INFO: Epoch[61] Iter[80/186] Loss: 0.044, Acc: 0.996, Base Lr: 9.76e-05
+2025-10-23 14:19:55 transreid.train INFO: Epoch[61] Iter[100/186] Loss: 0.043, Acc: 0.996, Base Lr: 9.76e-05
+2025-10-23 14:20:00 transreid.train INFO: Epoch[61] Iter[120/186] Loss: 0.041, Acc: 0.996, Base Lr: 9.76e-05
+2025-10-23 14:20:06 transreid.train INFO: Epoch[61] Iter[140/186] Loss: 0.041, Acc: 0.996, Base Lr: 9.76e-05
+2025-10-23 14:20:12 transreid.train INFO: Epoch[61] Iter[160/186] Loss: 0.039, Acc: 0.996, Base Lr: 9.76e-05
+2025-10-23 14:20:17 transreid.train INFO: Epoch[61] Iter[180/186] Loss: 0.038, Acc: 0.997, Base Lr: 9.76e-05
+2025-10-23 14:20:18 transreid.train INFO: Epoch 61 done. Time per epoch: 52.279[s] Speed: 224.0[samples/s]
+2025-10-23 14:20:24 transreid.train INFO: Epoch[62] Iter[20/186] Loss: 0.039, Acc: 0.998, Base Lr: 9.50e-05
+2025-10-23 14:20:30 transreid.train INFO: Epoch[62] Iter[40/186] Loss: 0.038, Acc: 0.997, Base Lr: 9.50e-05
+2025-10-23 14:20:36 transreid.train INFO: Epoch[62] Iter[60/186] Loss: 0.039, Acc: 0.997, Base Lr: 9.50e-05
+2025-10-23 14:20:41 transreid.train INFO: Epoch[62] Iter[80/186] Loss: 0.039, Acc: 0.996, Base Lr: 9.50e-05
+2025-10-23 14:20:47 transreid.train INFO: Epoch[62] Iter[100/186] Loss: 0.040, Acc: 0.997, Base Lr: 9.50e-05
+2025-10-23 14:20:53 transreid.train INFO: Epoch[62] Iter[120/186] Loss: 0.038, Acc: 0.997, Base Lr: 9.50e-05
+2025-10-23 14:20:58 transreid.train INFO: Epoch[62] Iter[140/186] Loss: 0.038, Acc: 0.996, Base Lr: 9.50e-05
+2025-10-23 14:21:04 transreid.train INFO: Epoch[62] Iter[160/186] Loss: 0.037, Acc: 0.996, Base Lr: 9.50e-05
+2025-10-23 14:21:10 transreid.train INFO: Epoch[62] Iter[180/186] Loss: 0.036, Acc: 0.997, Base Lr: 9.50e-05
+2025-10-23 14:21:11 transreid.train INFO: Epoch 62 done. Time per epoch: 52.471[s] Speed: 224.4[samples/s]
+2025-10-23 14:21:17 transreid.train INFO: Epoch[63] Iter[20/186] Loss: 0.036, Acc: 0.994, Base Lr: 9.24e-05
+2025-10-23 14:21:23 transreid.train INFO: Epoch[63] Iter[40/186] Loss: 0.034, Acc: 0.996, Base Lr: 9.24e-05
+2025-10-23 14:21:28 transreid.train INFO: Epoch[63] Iter[60/186] Loss: 0.035, Acc: 0.996, Base Lr: 9.24e-05
+2025-10-23 14:21:34 transreid.train INFO: Epoch[63] Iter[80/186] Loss: 0.034, Acc: 0.997, Base Lr: 9.24e-05
+2025-10-23 14:21:37 transreid.train INFO: Epoch[63] Iter[100/186] Loss: 0.037, Acc: 0.996, Base Lr: 9.24e-05
+2025-10-23 14:21:43 transreid.train INFO: Epoch[63] Iter[120/186] Loss: 0.034, Acc: 0.997, Base Lr: 9.24e-05
+2025-10-23 14:21:48 transreid.train INFO: Epoch[63] Iter[140/186] Loss: 0.035, Acc: 0.997, Base Lr: 9.24e-05
+2025-10-23 14:21:54 transreid.train INFO: Epoch[63] Iter[160/186] Loss: 0.034, Acc: 0.997, Base Lr: 9.24e-05
+2025-10-23 14:21:59 transreid.train INFO: Epoch[63] Iter[180/186] Loss: 0.033, Acc: 0.997, Base Lr: 9.24e-05
+2025-10-23 14:22:00 transreid.train INFO: Epoch 63 done. Time per epoch: 49.528[s] Speed: 236.5[samples/s]
+2025-10-23 14:22:07 transreid.train INFO: Epoch[64] Iter[20/186] Loss: 0.047, Acc: 0.995, Base Lr: 8.98e-05
+2025-10-23 14:22:12 transreid.train INFO: Epoch[64] Iter[40/186] Loss: 0.045, Acc: 0.997, Base Lr: 8.98e-05
+2025-10-23 14:22:18 transreid.train INFO: Epoch[64] Iter[60/186] Loss: 0.041, Acc: 0.998, Base Lr: 8.98e-05
+2025-10-23 14:22:23 transreid.train INFO: Epoch[64] Iter[80/186] Loss: 0.045, Acc: 0.997, Base Lr: 8.98e-05
+2025-10-23 14:22:29 transreid.train INFO: Epoch[64] Iter[100/186] Loss: 0.043, Acc: 0.997, Base Lr: 8.98e-05
+2025-10-23 14:22:35 transreid.train INFO: Epoch[64] Iter[120/186] Loss: 0.043, Acc: 0.997, Base Lr: 8.98e-05
+2025-10-23 14:22:40 transreid.train INFO: Epoch[64] Iter[140/186] Loss: 0.042, Acc: 0.997, Base Lr: 8.98e-05
+2025-10-23 14:22:46 transreid.train INFO: Epoch[64] Iter[160/186] Loss: 0.040, Acc: 0.997, Base Lr: 8.98e-05
+2025-10-23 14:22:51 transreid.train INFO: Epoch[64] Iter[180/186] Loss: 0.037, Acc: 0.997, Base Lr: 8.98e-05
+2025-10-23 14:22:52 transreid.train INFO: Epoch 64 done. Time per epoch: 51.979[s] Speed: 225.3[samples/s]
+2025-10-23 14:22:59 transreid.train INFO: Epoch[65] Iter[20/186] Loss: 0.041, Acc: 0.995, Base Lr: 8.72e-05
+2025-10-23 14:23:04 transreid.train INFO: Epoch[65] Iter[40/186] Loss: 0.035, Acc: 0.996, Base Lr: 8.72e-05
+2025-10-23 14:23:10 transreid.train INFO: Epoch[65] Iter[60/186] Loss: 0.034, Acc: 0.997, Base Lr: 8.72e-05
+2025-10-23 14:23:16 transreid.train INFO: Epoch[65] Iter[80/186] Loss: 0.033, Acc: 0.997, Base Lr: 8.72e-05
+2025-10-23 14:23:21 transreid.train INFO: Epoch[65] Iter[100/186] Loss: 0.031, Acc: 0.997, Base Lr: 8.72e-05
+2025-10-23 14:23:27 transreid.train INFO: Epoch[65] Iter[120/186] Loss: 0.030, Acc: 0.998, Base Lr: 8.72e-05
+2025-10-23 14:23:32 transreid.train INFO: Epoch[65] Iter[140/186] Loss: 0.028, Acc: 0.998, Base Lr: 8.72e-05
+2025-10-23 14:23:38 transreid.train INFO: Epoch[65] Iter[160/186] Loss: 0.027, Acc: 0.998, Base Lr: 8.72e-05
+2025-10-23 14:23:44 transreid.train INFO: Epoch[65] Iter[180/186] Loss: 0.026, Acc: 0.998, Base Lr: 8.72e-05
+2025-10-23 14:23:44 transreid.train INFO: Epoch 65 done. Time per epoch: 52.148[s] Speed: 224.6[samples/s]
+2025-10-23 14:23:51 transreid.train INFO: Epoch[66] Iter[20/186] Loss: 0.046, Acc: 0.998, Base Lr: 8.46e-05
+2025-10-23 14:23:54 transreid.train INFO: Epoch[66] Iter[40/186] Loss: 0.044, Acc: 0.996, Base Lr: 8.46e-05
+2025-10-23 14:23:59 transreid.train INFO: Epoch[66] Iter[60/186] Loss: 0.039, Acc: 0.997, Base Lr: 8.46e-05
+2025-10-23 14:24:05 transreid.train INFO: Epoch[66] Iter[80/186] Loss: 0.036, Acc: 0.997, Base Lr: 8.46e-05
+2025-10-23 14:24:11 transreid.train INFO: Epoch[66] Iter[100/186] Loss: 0.035, Acc: 0.998, Base Lr: 8.46e-05
+2025-10-23 14:24:16 transreid.train INFO: Epoch[66] Iter[120/186] Loss: 0.033, Acc: 0.998, Base Lr: 8.46e-05
+2025-10-23 14:24:22 transreid.train INFO: Epoch[66] Iter[140/186] Loss: 0.033, Acc: 0.998, Base Lr: 8.46e-05
+2025-10-23 14:24:27 transreid.train INFO: Epoch[66] Iter[160/186] Loss: 0.031, Acc: 0.998, Base Lr: 8.46e-05
+2025-10-23 14:24:33 transreid.train INFO: Epoch[66] Iter[180/186] Loss: 0.030, Acc: 0.998, Base Lr: 8.46e-05
+2025-10-23 14:24:34 transreid.train INFO: Epoch 66 done. Time per epoch: 49.879[s] Speed: 236.1[samples/s]
+2025-10-23 14:24:41 transreid.train INFO: Epoch[67] Iter[20/186] Loss: 0.025, Acc: 0.999, Base Lr: 8.20e-05
+2025-10-23 14:24:46 transreid.train INFO: Epoch[67] Iter[40/186] Loss: 0.029, Acc: 0.998, Base Lr: 8.20e-05
+2025-10-23 14:24:52 transreid.train INFO: Epoch[67] Iter[60/186] Loss: 0.026, Acc: 0.998, Base Lr: 8.20e-05
+2025-10-23 14:24:57 transreid.train INFO: Epoch[67] Iter[80/186] Loss: 0.027, Acc: 0.998, Base Lr: 8.20e-05
+2025-10-23 14:25:03 transreid.train INFO: Epoch[67] Iter[100/186] Loss: 0.027, Acc: 0.998, Base Lr: 8.20e-05
+2025-10-23 14:25:09 transreid.train INFO: Epoch[67] Iter[120/186] Loss: 0.026, Acc: 0.998, Base Lr: 8.20e-05
+2025-10-23 14:25:14 transreid.train INFO: Epoch[67] Iter[140/186] Loss: 0.026, Acc: 0.998, Base Lr: 8.20e-05
+2025-10-23 14:25:20 transreid.train INFO: Epoch[67] Iter[160/186] Loss: 0.025, Acc: 0.998, Base Lr: 8.20e-05
+2025-10-23 14:25:26 transreid.train INFO: Epoch[67] Iter[180/186] Loss: 0.024, Acc: 0.998, Base Lr: 8.20e-05
+2025-10-23 14:25:27 transreid.train INFO: Epoch 67 done. Time per epoch: 52.414[s] Speed: 224.7[samples/s]
+2025-10-23 14:25:33 transreid.train INFO: Epoch[68] Iter[20/186] Loss: 0.029, Acc: 0.998, Base Lr: 7.95e-05
+2025-10-23 14:25:38 transreid.train INFO: Epoch[68] Iter[40/186] Loss: 0.027, Acc: 0.998, Base Lr: 7.95e-05
+2025-10-23 14:25:44 transreid.train INFO: Epoch[68] Iter[60/186] Loss: 0.027, Acc: 0.998, Base Lr: 7.95e-05
+2025-10-23 14:25:50 transreid.train INFO: Epoch[68] Iter[80/186] Loss: 0.027, Acc: 0.998, Base Lr: 7.95e-05
+2025-10-23 14:25:55 transreid.train INFO: Epoch[68] Iter[100/186] Loss: 0.027, Acc: 0.998, Base Lr: 7.95e-05
+2025-10-23 14:26:01 transreid.train INFO: Epoch[68] Iter[120/186] Loss: 0.026, Acc: 0.998, Base Lr: 7.95e-05
+2025-10-23 14:26:07 transreid.train INFO: Epoch[68] Iter[140/186] Loss: 0.024, Acc: 0.998, Base Lr: 7.95e-05
+2025-10-23 14:26:10 transreid.train INFO: Epoch[68] Iter[160/186] Loss: 0.023, Acc: 0.998, Base Lr: 7.95e-05
+2025-10-23 14:26:16 transreid.train INFO: Epoch[68] Iter[180/186] Loss: 0.023, Acc: 0.998, Base Lr: 7.95e-05
+2025-10-23 14:26:17 transreid.train INFO: Epoch 68 done. Time per epoch: 50.007[s] Speed: 234.2[samples/s]
+2025-10-23 14:26:23 transreid.train INFO: Epoch[69] Iter[20/186] Loss: 0.035, Acc: 0.995, Base Lr: 7.69e-05
+2025-10-23 14:26:29 transreid.train INFO: Epoch[69] Iter[40/186] Loss: 0.032, Acc: 0.996, Base Lr: 7.69e-05
+2025-10-23 14:26:34 transreid.train INFO: Epoch[69] Iter[60/186] Loss: 0.031, Acc: 0.996, Base Lr: 7.69e-05
+2025-10-23 14:26:40 transreid.train INFO: Epoch[69] Iter[80/186] Loss: 0.029, Acc: 0.997, Base Lr: 7.69e-05
+2025-10-23 14:26:46 transreid.train INFO: Epoch[69] Iter[100/186] Loss: 0.028, Acc: 0.997, Base Lr: 7.69e-05
+2025-10-23 14:26:51 transreid.train INFO: Epoch[69] Iter[120/186] Loss: 0.029, Acc: 0.998, Base Lr: 7.69e-05
+2025-10-23 14:26:57 transreid.train INFO: Epoch[69] Iter[140/186] Loss: 0.029, Acc: 0.997, Base Lr: 7.69e-05
+2025-10-23 14:27:03 transreid.train INFO: Epoch[69] Iter[160/186] Loss: 0.027, Acc: 0.998, Base Lr: 7.69e-05
+2025-10-23 14:27:08 transreid.train INFO: Epoch[69] Iter[180/186] Loss: 0.027, Acc: 0.998, Base Lr: 7.69e-05
+2025-10-23 14:27:09 transreid.train INFO: Epoch 69 done. Time per epoch: 52.455[s] Speed: 223.3[samples/s]
+2025-10-23 14:27:15 transreid.train INFO: Epoch[70] Iter[20/186] Loss: 0.032, Acc: 0.995, Base Lr: 7.44e-05
+2025-10-23 14:27:21 transreid.train INFO: Epoch[70] Iter[40/186] Loss: 0.034, Acc: 0.996, Base Lr: 7.44e-05
+2025-10-23 14:27:27 transreid.train INFO: Epoch[70] Iter[60/186] Loss: 0.031, Acc: 0.996, Base Lr: 7.44e-05
+2025-10-23 14:27:32 transreid.train INFO: Epoch[70] Iter[80/186] Loss: 0.035, Acc: 0.996, Base Lr: 7.44e-05
+2025-10-23 14:27:38 transreid.train INFO: Epoch[70] Iter[100/186] Loss: 0.032, Acc: 0.996, Base Lr: 7.44e-05
+2025-10-23 14:27:44 transreid.train INFO: Epoch[70] Iter[120/186] Loss: 0.031, Acc: 0.997, Base Lr: 7.44e-05
+2025-10-23 14:27:49 transreid.train INFO: Epoch[70] Iter[140/186] Loss: 0.029, Acc: 0.997, Base Lr: 7.44e-05
+2025-10-23 14:27:55 transreid.train INFO: Epoch[70] Iter[160/186] Loss: 0.028, Acc: 0.998, Base Lr: 7.44e-05
+2025-10-23 14:28:01 transreid.train INFO: Epoch[70] Iter[180/186] Loss: 0.027, Acc: 0.998, Base Lr: 7.44e-05
+2025-10-23 14:28:02 transreid.train INFO: Epoch 70 done. Time per epoch: 52.491[s] Speed: 224.3[samples/s]
+2025-10-23 14:28:33 transreid.train INFO: Validation Results - Epoch: 70
+2025-10-23 14:28:33 transreid.train INFO: mAP: 88.5%
+2025-10-23 14:28:33 transreid.train INFO: CMC curve, Rank-1  :94.5%
+2025-10-23 14:28:33 transreid.train INFO: CMC curve, Rank-5  :98.2%
+2025-10-23 14:28:33 transreid.train INFO: CMC curve, Rank-10 :98.9%
+2025-10-23 14:28:39 transreid.train INFO: Epoch[71] Iter[20/186] Loss: 0.039, Acc: 0.998, Base Lr: 7.19e-05
+2025-10-23 14:28:45 transreid.train INFO: Epoch[71] Iter[40/186] Loss: 0.033, Acc: 0.997, Base Lr: 7.19e-05
+2025-10-23 14:28:50 transreid.train INFO: Epoch[71] Iter[60/186] Loss: 0.034, Acc: 0.996, Base Lr: 7.19e-05
+2025-10-23 14:28:56 transreid.train INFO: Epoch[71] Iter[80/186] Loss: 0.033, Acc: 0.997, Base Lr: 7.19e-05
+2025-10-23 14:29:02 transreid.train INFO: Epoch[71] Iter[100/186] Loss: 0.030, Acc: 0.997, Base Lr: 7.19e-05
+2025-10-23 14:29:07 transreid.train INFO: Epoch[71] Iter[120/186] Loss: 0.029, Acc: 0.997, Base Lr: 7.19e-05
+2025-10-23 14:29:13 transreid.train INFO: Epoch[71] Iter[140/186] Loss: 0.029, Acc: 0.997, Base Lr: 7.19e-05
+2025-10-23 14:29:19 transreid.train INFO: Epoch[71] Iter[160/186] Loss: 0.029, Acc: 0.997, Base Lr: 7.19e-05
+2025-10-23 14:29:24 transreid.train INFO: Epoch[71] Iter[180/186] Loss: 0.029, Acc: 0.997, Base Lr: 7.19e-05
+2025-10-23 14:29:25 transreid.train INFO: Epoch 71 done. Time per epoch: 52.320[s] Speed: 223.9[samples/s]
+2025-10-23 14:29:31 transreid.train INFO: Epoch[72] Iter[20/186] Loss: 0.038, Acc: 0.995, Base Lr: 6.94e-05
+2025-10-23 14:29:37 transreid.train INFO: Epoch[72] Iter[40/186] Loss: 0.031, Acc: 0.996, Base Lr: 6.94e-05
+2025-10-23 14:29:43 transreid.train INFO: Epoch[72] Iter[60/186] Loss: 0.031, Acc: 0.997, Base Lr: 6.94e-05
+2025-10-23 14:29:48 transreid.train INFO: Epoch[72] Iter[80/186] Loss: 0.031, Acc: 0.997, Base Lr: 6.94e-05
+2025-10-23 14:29:54 transreid.train INFO: Epoch[72] Iter[100/186] Loss: 0.028, Acc: 0.997, Base Lr: 6.94e-05
+2025-10-23 14:30:00 transreid.train INFO: Epoch[72] Iter[120/186] Loss: 0.027, Acc: 0.997, Base Lr: 6.94e-05
+2025-10-23 14:30:05 transreid.train INFO: Epoch[72] Iter[140/186] Loss: 0.027, Acc: 0.997, Base Lr: 6.94e-05
+2025-10-23 14:30:11 transreid.train INFO: Epoch[72] Iter[160/186] Loss: 0.026, Acc: 0.998, Base Lr: 6.94e-05
+2025-10-23 14:30:17 transreid.train INFO: Epoch[72] Iter[180/186] Loss: 0.025, Acc: 0.998, Base Lr: 6.94e-05
+2025-10-23 14:30:18 transreid.train INFO: Epoch 72 done. Time per epoch: 52.505[s] Speed: 224.3[samples/s]
+2025-10-23 14:30:24 transreid.train INFO: Epoch[73] Iter[20/186] Loss: 0.022, Acc: 0.998, Base Lr: 6.69e-05
+2025-10-23 14:30:30 transreid.train INFO: Epoch[73] Iter[40/186] Loss: 0.025, Acc: 0.998, Base Lr: 6.69e-05
+2025-10-23 14:30:35 transreid.train INFO: Epoch[73] Iter[60/186] Loss: 0.027, Acc: 0.998, Base Lr: 6.69e-05
+2025-10-23 14:30:40 transreid.train INFO: Epoch[73] Iter[80/186] Loss: 0.028, Acc: 0.997, Base Lr: 6.69e-05
+2025-10-23 14:30:45 transreid.train INFO: Epoch[73] Iter[100/186] Loss: 0.026, Acc: 0.997, Base Lr: 6.69e-05
+2025-10-23 14:30:50 transreid.train INFO: Epoch[73] Iter[120/186] Loss: 0.025, Acc: 0.997, Base Lr: 6.69e-05
+2025-10-23 14:30:56 transreid.train INFO: Epoch[73] Iter[140/186] Loss: 0.024, Acc: 0.998, Base Lr: 6.69e-05
+2025-10-23 14:31:01 transreid.train INFO: Epoch[73] Iter[160/186] Loss: 0.023, Acc: 0.998, Base Lr: 6.69e-05
+2025-10-23 14:31:07 transreid.train INFO: Epoch[73] Iter[180/186] Loss: 0.023, Acc: 0.998, Base Lr: 6.69e-05
+2025-10-23 14:31:08 transreid.train INFO: Epoch 73 done. Time per epoch: 50.360[s] Speed: 233.8[samples/s]
+2025-10-23 14:31:14 transreid.train INFO: Epoch[74] Iter[20/186] Loss: 0.025, Acc: 0.999, Base Lr: 6.44e-05
+2025-10-23 14:31:20 transreid.train INFO: Epoch[74] Iter[40/186] Loss: 0.031, Acc: 0.997, Base Lr: 6.44e-05
+2025-10-23 14:31:26 transreid.train INFO: Epoch[74] Iter[60/186] Loss: 0.029, Acc: 0.998, Base Lr: 6.44e-05
+2025-10-23 14:31:31 transreid.train INFO: Epoch[74] Iter[80/186] Loss: 0.031, Acc: 0.997, Base Lr: 6.44e-05
+2025-10-23 14:31:37 transreid.train INFO: Epoch[74] Iter[100/186] Loss: 0.031, Acc: 0.997, Base Lr: 6.44e-05
+2025-10-23 14:31:43 transreid.train INFO: Epoch[74] Iter[120/186] Loss: 0.030, Acc: 0.997, Base Lr: 6.44e-05
+2025-10-23 14:31:48 transreid.train INFO: Epoch[74] Iter[140/186] Loss: 0.028, Acc: 0.997, Base Lr: 6.44e-05
+2025-10-23 14:31:54 transreid.train INFO: Epoch[74] Iter[160/186] Loss: 0.027, Acc: 0.997, Base Lr: 6.44e-05
+2025-10-23 14:32:00 transreid.train INFO: Epoch[74] Iter[180/186] Loss: 0.026, Acc: 0.997, Base Lr: 6.44e-05
+2025-10-23 14:32:01 transreid.train INFO: Epoch 74 done. Time per epoch: 52.537[s] Speed: 224.1[samples/s]
+2025-10-23 14:32:07 transreid.train INFO: Epoch[75] Iter[20/186] Loss: 0.029, Acc: 0.995, Base Lr: 6.20e-05
+2025-10-23 14:32:12 transreid.train INFO: Epoch[75] Iter[40/186] Loss: 0.028, Acc: 0.996, Base Lr: 6.20e-05
+2025-10-23 14:32:18 transreid.train INFO: Epoch[75] Iter[60/186] Loss: 0.027, Acc: 0.997, Base Lr: 6.20e-05
+2025-10-23 14:32:24 transreid.train INFO: Epoch[75] Iter[80/186] Loss: 0.026, Acc: 0.997, Base Lr: 6.20e-05
+2025-10-23 14:32:29 transreid.train INFO: Epoch[75] Iter[100/186] Loss: 0.026, Acc: 0.997, Base Lr: 6.20e-05
+2025-10-23 14:32:35 transreid.train INFO: Epoch[75] Iter[120/186] Loss: 0.025, Acc: 0.997, Base Lr: 6.20e-05
+2025-10-23 14:32:41 transreid.train INFO: Epoch[75] Iter[140/186] Loss: 0.025, Acc: 0.997, Base Lr: 6.20e-05
+2025-10-23 14:32:46 transreid.train INFO: Epoch[75] Iter[160/186] Loss: 0.023, Acc: 0.998, Base Lr: 6.20e-05
+2025-10-23 14:32:52 transreid.train INFO: Epoch[75] Iter[180/186] Loss: 0.023, Acc: 0.998, Base Lr: 6.20e-05
+2025-10-23 14:32:53 transreid.train INFO: Epoch 75 done. Time per epoch: 52.129[s] Speed: 224.7[samples/s]
+2025-10-23 14:32:57 transreid.train INFO: Epoch[76] Iter[20/186] Loss: 0.027, Acc: 0.998, Base Lr: 5.96e-05
+2025-10-23 14:33:03 transreid.train INFO: Epoch[76] Iter[40/186] Loss: 0.025, Acc: 0.998, Base Lr: 5.96e-05
+2025-10-23 14:33:08 transreid.train INFO: Epoch[76] Iter[60/186] Loss: 0.026, Acc: 0.998, Base Lr: 5.96e-05
+2025-10-23 14:33:14 transreid.train INFO: Epoch[76] Iter[80/186] Loss: 0.028, Acc: 0.997, Base Lr: 5.96e-05
+2025-10-23 14:33:20 transreid.train INFO: Epoch[76] Iter[100/186] Loss: 0.029, Acc: 0.997, Base Lr: 5.96e-05
+2025-10-23 14:33:25 transreid.train INFO: Epoch[76] Iter[120/186] Loss: 0.027, Acc: 0.998, Base Lr: 5.96e-05
+2025-10-23 14:33:31 transreid.train INFO: Epoch[76] Iter[140/186] Loss: 0.027, Acc: 0.997, Base Lr: 5.96e-05
+2025-10-23 14:33:37 transreid.train INFO: Epoch[76] Iter[160/186] Loss: 0.026, Acc: 0.997, Base Lr: 5.96e-05
+2025-10-23 14:33:42 transreid.train INFO: Epoch[76] Iter[180/186] Loss: 0.026, Acc: 0.997, Base Lr: 5.96e-05
+2025-10-23 14:33:43 transreid.train INFO: Epoch 76 done. Time per epoch: 50.497[s] Speed: 233.2[samples/s]
+2025-10-23 14:33:50 transreid.train INFO: Epoch[77] Iter[20/186] Loss: 0.027, Acc: 0.998, Base Lr: 5.72e-05
+2025-10-23 14:33:55 transreid.train INFO: Epoch[77] Iter[40/186] Loss: 0.025, Acc: 0.997, Base Lr: 5.72e-05
+2025-10-23 14:34:01 transreid.train INFO: Epoch[77] Iter[60/186] Loss: 0.029, Acc: 0.997, Base Lr: 5.72e-05
+2025-10-23 14:34:07 transreid.train INFO: Epoch[77] Iter[80/186] Loss: 0.027, Acc: 0.998, Base Lr: 5.72e-05
+2025-10-23 14:34:12 transreid.train INFO: Epoch[77] Iter[100/186] Loss: 0.025, Acc: 0.998, Base Lr: 5.72e-05
+2025-10-23 14:34:18 transreid.train INFO: Epoch[77] Iter[120/186] Loss: 0.024, Acc: 0.997, Base Lr: 5.72e-05
+2025-10-23 14:34:23 transreid.train INFO: Epoch[77] Iter[140/186] Loss: 0.024, Acc: 0.997, Base Lr: 5.72e-05
+2025-10-23 14:34:29 transreid.train INFO: Epoch[77] Iter[160/186] Loss: 0.023, Acc: 0.997, Base Lr: 5.72e-05
+2025-10-23 14:34:35 transreid.train INFO: Epoch[77] Iter[180/186] Loss: 0.023, Acc: 0.997, Base Lr: 5.72e-05
+2025-10-23 14:34:36 transreid.train INFO: Epoch 77 done. Time per epoch: 52.521[s] Speed: 224.2[samples/s]
+2025-10-23 14:34:42 transreid.train INFO: Epoch[78] Iter[20/186] Loss: 0.021, Acc: 0.998, Base Lr: 5.49e-05
+2025-10-23 14:34:48 transreid.train INFO: Epoch[78] Iter[40/186] Loss: 0.028, Acc: 0.998, Base Lr: 5.49e-05
+2025-10-23 14:34:53 transreid.train INFO: Epoch[78] Iter[60/186] Loss: 0.026, Acc: 0.998, Base Lr: 5.49e-05
+2025-10-23 14:34:59 transreid.train INFO: Epoch[78] Iter[80/186] Loss: 0.026, Acc: 0.998, Base Lr: 5.49e-05
+2025-10-23 14:35:05 transreid.train INFO: Epoch[78] Iter[100/186] Loss: 0.030, Acc: 0.997, Base Lr: 5.49e-05
+2025-10-23 14:35:10 transreid.train INFO: Epoch[78] Iter[120/186] Loss: 0.029, Acc: 0.997, Base Lr: 5.49e-05
+2025-10-23 14:35:14 transreid.train INFO: Epoch[78] Iter[140/186] Loss: 0.027, Acc: 0.997, Base Lr: 5.49e-05
+2025-10-23 14:35:20 transreid.train INFO: Epoch[78] Iter[160/186] Loss: 0.026, Acc: 0.997, Base Lr: 5.49e-05
+2025-10-23 14:35:25 transreid.train INFO: Epoch[78] Iter[180/186] Loss: 0.025, Acc: 0.997, Base Lr: 5.49e-05
+2025-10-23 14:35:26 transreid.train INFO: Epoch 78 done. Time per epoch: 50.331[s] Speed: 232.7[samples/s]
+2025-10-23 14:35:32 transreid.train INFO: Epoch[79] Iter[20/186] Loss: 0.028, Acc: 0.997, Base Lr: 5.26e-05
+2025-10-23 14:35:38 transreid.train INFO: Epoch[79] Iter[40/186] Loss: 0.026, Acc: 0.998, Base Lr: 5.26e-05
+2025-10-23 14:35:44 transreid.train INFO: Epoch[79] Iter[60/186] Loss: 0.025, Acc: 0.997, Base Lr: 5.26e-05
+2025-10-23 14:35:49 transreid.train INFO: Epoch[79] Iter[80/186] Loss: 0.025, Acc: 0.998, Base Lr: 5.26e-05
+2025-10-23 14:35:55 transreid.train INFO: Epoch[79] Iter[100/186] Loss: 0.025, Acc: 0.998, Base Lr: 5.26e-05
+2025-10-23 14:36:01 transreid.train INFO: Epoch[79] Iter[120/186] Loss: 0.024, Acc: 0.998, Base Lr: 5.26e-05
+2025-10-23 14:36:06 transreid.train INFO: Epoch[79] Iter[140/186] Loss: 0.023, Acc: 0.998, Base Lr: 5.26e-05
+2025-10-23 14:36:12 transreid.train INFO: Epoch[79] Iter[160/186] Loss: 0.023, Acc: 0.998, Base Lr: 5.26e-05
+2025-10-23 14:36:17 transreid.train INFO: Epoch[79] Iter[180/186] Loss: 0.022, Acc: 0.998, Base Lr: 5.26e-05
+2025-10-23 14:36:18 transreid.train INFO: Epoch 79 done. Time per epoch: 52.109[s] Speed: 224.8[samples/s]
+2025-10-23 14:36:25 transreid.train INFO: Epoch[80] Iter[20/186] Loss: 0.037, Acc: 0.995, Base Lr: 5.03e-05
+2025-10-23 14:36:30 transreid.train INFO: Epoch[80] Iter[40/186] Loss: 0.033, Acc: 0.996, Base Lr: 5.03e-05
+2025-10-23 14:36:36 transreid.train INFO: Epoch[80] Iter[60/186] Loss: 0.030, Acc: 0.997, Base Lr: 5.03e-05
+2025-10-23 14:36:41 transreid.train INFO: Epoch[80] Iter[80/186] Loss: 0.029, Acc: 0.997, Base Lr: 5.03e-05
+2025-10-23 14:36:47 transreid.train INFO: Epoch[80] Iter[100/186] Loss: 0.026, Acc: 0.998, Base Lr: 5.03e-05
+2025-10-23 14:36:53 transreid.train INFO: Epoch[80] Iter[120/186] Loss: 0.026, Acc: 0.997, Base Lr: 5.03e-05
+2025-10-23 14:36:58 transreid.train INFO: Epoch[80] Iter[140/186] Loss: 0.024, Acc: 0.998, Base Lr: 5.03e-05
+2025-10-23 14:37:04 transreid.train INFO: Epoch[80] Iter[160/186] Loss: 0.024, Acc: 0.997, Base Lr: 5.03e-05
+2025-10-23 14:37:10 transreid.train INFO: Epoch[80] Iter[180/186] Loss: 0.023, Acc: 0.998, Base Lr: 5.03e-05
+2025-10-23 14:37:11 transreid.train INFO: Epoch 80 done. Time per epoch: 52.238[s] Speed: 224.2[samples/s]
+2025-10-23 14:37:41 transreid.train INFO: Validation Results - Epoch: 80
+2025-10-23 14:37:41 transreid.train INFO: mAP: 88.6%
+2025-10-23 14:37:41 transreid.train INFO: CMC curve, Rank-1  :94.7%
+2025-10-23 14:37:41 transreid.train INFO: CMC curve, Rank-5  :98.2%
+2025-10-23 14:37:41 transreid.train INFO: CMC curve, Rank-10 :98.8%
+2025-10-23 14:37:48 transreid.train INFO: Epoch[81] Iter[20/186] Loss: 0.033, Acc: 0.997, Base Lr: 4.81e-05
+2025-10-23 14:37:53 transreid.train INFO: Epoch[81] Iter[40/186] Loss: 0.026, Acc: 0.998, Base Lr: 4.81e-05
+2025-10-23 14:37:59 transreid.train INFO: Epoch[81] Iter[60/186] Loss: 0.028, Acc: 0.997, Base Lr: 4.81e-05
+2025-10-23 14:38:05 transreid.train INFO: Epoch[81] Iter[80/186] Loss: 0.025, Acc: 0.997, Base Lr: 4.81e-05
+2025-10-23 14:38:10 transreid.train INFO: Epoch[81] Iter[100/186] Loss: 0.025, Acc: 0.997, Base Lr: 4.81e-05
+2025-10-23 14:38:16 transreid.train INFO: Epoch[81] Iter[120/186] Loss: 0.023, Acc: 0.997, Base Lr: 4.81e-05
+2025-10-23 14:38:22 transreid.train INFO: Epoch[81] Iter[140/186] Loss: 0.023, Acc: 0.997, Base Lr: 4.81e-05
+2025-10-23 14:38:27 transreid.train INFO: Epoch[81] Iter[160/186] Loss: 0.023, Acc: 0.998, Base Lr: 4.81e-05
+2025-10-23 14:38:33 transreid.train INFO: Epoch[81] Iter[180/186] Loss: 0.022, Acc: 0.998, Base Lr: 4.81e-05
+2025-10-23 14:38:34 transreid.train INFO: Epoch 81 done. Time per epoch: 52.567[s] Speed: 222.8[samples/s]
+2025-10-23 14:38:40 transreid.train INFO: Epoch[82] Iter[20/186] Loss: 0.034, Acc: 0.995, Base Lr: 4.58e-05
+2025-10-23 14:38:46 transreid.train INFO: Epoch[82] Iter[40/186] Loss: 0.037, Acc: 0.995, Base Lr: 4.58e-05
+2025-10-23 14:38:51 transreid.train INFO: Epoch[82] Iter[60/186] Loss: 0.031, Acc: 0.997, Base Lr: 4.58e-05
+2025-10-23 14:38:57 transreid.train INFO: Epoch[82] Iter[80/186] Loss: 0.027, Acc: 0.998, Base Lr: 4.58e-05
+2025-10-23 14:39:03 transreid.train INFO: Epoch[82] Iter[100/186] Loss: 0.025, Acc: 0.998, Base Lr: 4.58e-05
+2025-10-23 14:39:08 transreid.train INFO: Epoch[82] Iter[120/186] Loss: 0.023, Acc: 0.998, Base Lr: 4.58e-05
+2025-10-23 14:39:14 transreid.train INFO: Epoch[82] Iter[140/186] Loss: 0.023, Acc: 0.998, Base Lr: 4.58e-05
+2025-10-23 14:39:19 transreid.train INFO: Epoch[82] Iter[160/186] Loss: 0.022, Acc: 0.998, Base Lr: 4.58e-05
+2025-10-23 14:39:25 transreid.train INFO: Epoch[82] Iter[180/186] Loss: 0.021, Acc: 0.998, Base Lr: 4.58e-05
+2025-10-23 14:39:26 transreid.train INFO: Epoch 82 done. Time per epoch: 52.153[s] Speed: 224.6[samples/s]
+2025-10-23 14:39:32 transreid.train INFO: Epoch[83] Iter[20/186] Loss: 0.034, Acc: 0.995, Base Lr: 4.37e-05
+2025-10-23 14:39:38 transreid.train INFO: Epoch[83] Iter[40/186] Loss: 0.027, Acc: 0.996, Base Lr: 4.37e-05
+2025-10-23 14:39:42 transreid.train INFO: Epoch[83] Iter[60/186] Loss: 0.025, Acc: 0.997, Base Lr: 4.37e-05
+2025-10-23 14:39:47 transreid.train INFO: Epoch[83] Iter[80/186] Loss: 0.023, Acc: 0.998, Base Lr: 4.37e-05
+2025-10-23 14:39:54 transreid.train INFO: Epoch[83] Iter[100/186] Loss: 0.021, Acc: 0.998, Base Lr: 4.37e-05
+2025-10-23 14:40:00 transreid.train INFO: Epoch[83] Iter[120/186] Loss: 0.022, Acc: 0.998, Base Lr: 4.37e-05
+2025-10-23 14:40:07 transreid.train INFO: Epoch[83] Iter[140/186] Loss: 0.021, Acc: 0.998, Base Lr: 4.37e-05
+2025-10-23 14:40:14 transreid.train INFO: Epoch[83] Iter[160/186] Loss: 0.019, Acc: 0.998, Base Lr: 4.37e-05
+2025-10-23 14:40:20 transreid.train INFO: Epoch[83] Iter[180/186] Loss: 0.018, Acc: 0.999, Base Lr: 4.37e-05
+2025-10-23 14:40:22 transreid.train INFO: Epoch 83 done. Time per epoch: 55.837[s] Speed: 210.9[samples/s]
+2025-10-23 14:40:29 transreid.train INFO: Epoch[84] Iter[20/186] Loss: 0.019, Acc: 0.999, Base Lr: 4.15e-05
+2025-10-23 14:40:35 transreid.train INFO: Epoch[84] Iter[40/186] Loss: 0.020, Acc: 0.999, Base Lr: 4.15e-05
+2025-10-23 14:40:42 transreid.train INFO: Epoch[84] Iter[60/186] Loss: 0.019, Acc: 0.999, Base Lr: 4.15e-05
+2025-10-23 14:40:48 transreid.train INFO: Epoch[84] Iter[80/186] Loss: 0.017, Acc: 0.999, Base Lr: 4.15e-05
+2025-10-23 14:40:55 transreid.train INFO: Epoch[84] Iter[100/186] Loss: 0.018, Acc: 0.998, Base Lr: 4.15e-05
+2025-10-23 14:41:01 transreid.train INFO: Epoch[84] Iter[120/186] Loss: 0.018, Acc: 0.998, Base Lr: 4.15e-05
+2025-10-23 14:41:07 transreid.train INFO: Epoch[84] Iter[140/186] Loss: 0.017, Acc: 0.999, Base Lr: 4.15e-05
+2025-10-23 14:41:14 transreid.train INFO: Epoch[84] Iter[160/186] Loss: 0.017, Acc: 0.998, Base Lr: 4.15e-05
+2025-10-23 14:41:20 transreid.train INFO: Epoch[84] Iter[180/186] Loss: 0.017, Acc: 0.999, Base Lr: 4.15e-05
+2025-10-23 14:41:22 transreid.train INFO: Epoch 84 done. Time per epoch: 60.047[s] Speed: 196.1[samples/s]
+2025-10-23 14:41:29 transreid.train INFO: Epoch[85] Iter[20/186] Loss: 0.012, Acc: 0.999, Base Lr: 3.94e-05
+2025-10-23 14:41:35 transreid.train INFO: Epoch[85] Iter[40/186] Loss: 0.014, Acc: 0.999, Base Lr: 3.94e-05
+2025-10-23 14:41:42 transreid.train INFO: Epoch[85] Iter[60/186] Loss: 0.017, Acc: 0.998, Base Lr: 3.94e-05
+2025-10-23 14:41:48 transreid.train INFO: Epoch[85] Iter[80/186] Loss: 0.017, Acc: 0.998, Base Lr: 3.94e-05
+2025-10-23 14:41:52 transreid.train INFO: Epoch[85] Iter[100/186] Loss: 0.017, Acc: 0.998, Base Lr: 3.94e-05
+2025-10-23 14:41:55 transreid.train INFO: Epoch[85] Iter[120/186] Loss: 0.016, Acc: 0.998, Base Lr: 3.94e-05
+2025-10-23 14:41:58 transreid.train INFO: Epoch[85] Iter[140/186] Loss: 0.016, Acc: 0.998, Base Lr: 3.94e-05
+2025-10-23 14:42:02 transreid.train INFO: Epoch[85] Iter[160/186] Loss: 0.016, Acc: 0.998, Base Lr: 3.94e-05
+2025-10-23 14:42:05 transreid.train INFO: Epoch[85] Iter[180/186] Loss: 0.017, Acc: 0.998, Base Lr: 3.94e-05
+2025-10-23 14:42:06 transreid.train INFO: Epoch 85 done. Time per epoch: 43.995[s] Speed: 267.7[samples/s]
+2025-10-23 14:42:10 transreid.train INFO: Epoch[86] Iter[20/186] Loss: 0.020, Acc: 0.997, Base Lr: 3.74e-05
+2025-10-23 14:42:13 transreid.train INFO: Epoch[86] Iter[40/186] Loss: 0.018, Acc: 0.998, Base Lr: 3.74e-05
+2025-10-23 14:42:16 transreid.train INFO: Epoch[86] Iter[60/186] Loss: 0.021, Acc: 0.998, Base Lr: 3.74e-05
+2025-10-23 14:42:19 transreid.train INFO: Epoch[86] Iter[80/186] Loss: 0.019, Acc: 0.998, Base Lr: 3.74e-05
+2025-10-23 14:42:22 transreid.train INFO: Epoch[86] Iter[100/186] Loss: 0.019, Acc: 0.998, Base Lr: 3.74e-05
+2025-10-23 14:42:26 transreid.train INFO: Epoch[86] Iter[120/186] Loss: 0.018, Acc: 0.998, Base Lr: 3.74e-05
+2025-10-23 14:42:29 transreid.train INFO: Epoch[86] Iter[140/186] Loss: 0.018, Acc: 0.998, Base Lr: 3.74e-05
+2025-10-23 14:42:32 transreid.train INFO: Epoch[86] Iter[160/186] Loss: 0.017, Acc: 0.998, Base Lr: 3.74e-05
+2025-10-23 14:42:35 transreid.train INFO: Epoch[86] Iter[180/186] Loss: 0.017, Acc: 0.998, Base Lr: 3.74e-05
+2025-10-23 14:42:36 transreid.train INFO: Epoch 86 done. Time per epoch: 30.122[s] Speed: 388.8[samples/s]
+2025-10-23 14:42:40 transreid.train INFO: Epoch[87] Iter[20/186] Loss: 0.025, Acc: 0.996, Base Lr: 3.54e-05
+2025-10-23 14:42:43 transreid.train INFO: Epoch[87] Iter[40/186] Loss: 0.025, Acc: 0.996, Base Lr: 3.54e-05
+2025-10-23 14:42:46 transreid.train INFO: Epoch[87] Iter[60/186] Loss: 0.023, Acc: 0.997, Base Lr: 3.54e-05
+2025-10-23 14:42:50 transreid.train INFO: Epoch[87] Iter[80/186] Loss: 0.020, Acc: 0.997, Base Lr: 3.54e-05
+2025-10-23 14:42:53 transreid.train INFO: Epoch[87] Iter[100/186] Loss: 0.019, Acc: 0.997, Base Lr: 3.54e-05
+2025-10-23 14:42:56 transreid.train INFO: Epoch[87] Iter[120/186] Loss: 0.019, Acc: 0.997, Base Lr: 3.54e-05
+2025-10-23 14:42:59 transreid.train INFO: Epoch[87] Iter[140/186] Loss: 0.018, Acc: 0.998, Base Lr: 3.54e-05
+2025-10-23 14:43:02 transreid.train INFO: Epoch[87] Iter[160/186] Loss: 0.017, Acc: 0.998, Base Lr: 3.54e-05
+2025-10-23 14:43:06 transreid.train INFO: Epoch[87] Iter[180/186] Loss: 0.017, Acc: 0.998, Base Lr: 3.54e-05
+2025-10-23 14:43:06 transreid.train INFO: Epoch 87 done. Time per epoch: 30.283[s] Speed: 388.9[samples/s]
+2025-10-23 14:43:10 transreid.train INFO: Epoch[88] Iter[20/186] Loss: 0.014, Acc: 0.999, Base Lr: 3.34e-05
+2025-10-23 14:43:13 transreid.train INFO: Epoch[88] Iter[40/186] Loss: 0.018, Acc: 0.998, Base Lr: 3.34e-05
+2025-10-23 14:43:16 transreid.train INFO: Epoch[88] Iter[60/186] Loss: 0.021, Acc: 0.997, Base Lr: 3.34e-05
+2025-10-23 14:43:20 transreid.train INFO: Epoch[88] Iter[80/186] Loss: 0.022, Acc: 0.997, Base Lr: 3.34e-05
+2025-10-23 14:43:23 transreid.train INFO: Epoch[88] Iter[100/186] Loss: 0.021, Acc: 0.998, Base Lr: 3.34e-05
+2025-10-23 14:43:26 transreid.train INFO: Epoch[88] Iter[120/186] Loss: 0.020, Acc: 0.998, Base Lr: 3.34e-05
+2025-10-23 14:43:29 transreid.train INFO: Epoch[88] Iter[140/186] Loss: 0.020, Acc: 0.998, Base Lr: 3.34e-05
+2025-10-23 14:43:33 transreid.train INFO: Epoch[88] Iter[160/186] Loss: 0.020, Acc: 0.998, Base Lr: 3.34e-05
+2025-10-23 14:43:36 transreid.train INFO: Epoch[88] Iter[180/186] Loss: 0.019, Acc: 0.998, Base Lr: 3.34e-05
+2025-10-23 14:43:37 transreid.train INFO: Epoch 88 done. Time per epoch: 30.294[s] Speed: 386.6[samples/s]
+2025-10-23 14:43:40 transreid.train INFO: Epoch[89] Iter[20/186] Loss: 0.024, Acc: 0.997, Base Lr: 3.15e-05
+2025-10-23 14:43:44 transreid.train INFO: Epoch[89] Iter[40/186] Loss: 0.022, Acc: 0.998, Base Lr: 3.15e-05
+2025-10-23 14:43:47 transreid.train INFO: Epoch[89] Iter[60/186] Loss: 0.019, Acc: 0.998, Base Lr: 3.15e-05
+2025-10-23 14:43:50 transreid.train INFO: Epoch[89] Iter[80/186] Loss: 0.020, Acc: 0.998, Base Lr: 3.15e-05
+2025-10-23 14:43:53 transreid.train INFO: Epoch[89] Iter[100/186] Loss: 0.018, Acc: 0.998, Base Lr: 3.15e-05
+2025-10-23 14:43:56 transreid.train INFO: Epoch[89] Iter[120/186] Loss: 0.020, Acc: 0.998, Base Lr: 3.15e-05
+2025-10-23 14:44:00 transreid.train INFO: Epoch[89] Iter[140/186] Loss: 0.020, Acc: 0.998, Base Lr: 3.15e-05
+2025-10-23 14:44:03 transreid.train INFO: Epoch[89] Iter[160/186] Loss: 0.019, Acc: 0.998, Base Lr: 3.15e-05
+2025-10-23 14:44:06 transreid.train INFO: Epoch[89] Iter[180/186] Loss: 0.018, Acc: 0.998, Base Lr: 3.15e-05
+2025-10-23 14:44:07 transreid.train INFO: Epoch 89 done. Time per epoch: 30.322[s] Speed: 386.3[samples/s]
+2025-10-23 14:44:11 transreid.train INFO: Epoch[90] Iter[20/186] Loss: 0.024, Acc: 0.998, Base Lr: 2.96e-05
+2025-10-23 14:44:14 transreid.train INFO: Epoch[90] Iter[40/186] Loss: 0.022, Acc: 0.999, Base Lr: 2.96e-05
+2025-10-23 14:44:20 transreid.train INFO: Epoch[90] Iter[60/186] Loss: 0.020, Acc: 0.999, Base Lr: 2.96e-05
+2025-10-23 14:44:26 transreid.train INFO: Epoch[90] Iter[80/186] Loss: 0.018, Acc: 0.999, Base Lr: 2.96e-05
+2025-10-23 14:44:32 transreid.train INFO: Epoch[90] Iter[100/186] Loss: 0.018, Acc: 0.999, Base Lr: 2.96e-05
+2025-10-23 14:44:37 transreid.train INFO: Epoch[90] Iter[120/186] Loss: 0.017, Acc: 0.999, Base Lr: 2.96e-05
+2025-10-23 14:44:43 transreid.train INFO: Epoch[90] Iter[140/186] Loss: 0.016, Acc: 0.999, Base Lr: 2.96e-05
+2025-10-23 14:44:49 transreid.train INFO: Epoch[90] Iter[160/186] Loss: 0.016, Acc: 0.999, Base Lr: 2.96e-05
+2025-10-23 14:44:54 transreid.train INFO: Epoch[90] Iter[180/186] Loss: 0.015, Acc: 0.999, Base Lr: 2.96e-05
+2025-10-23 14:44:56 transreid.train INFO: Epoch 90 done. Time per epoch: 48.665[s] Speed: 242.0[samples/s]
+2025-10-23 14:45:28 transreid.train INFO: Validation Results - Epoch: 90
+2025-10-23 14:45:28 transreid.train INFO: mAP: 89.1%
+2025-10-23 14:45:28 transreid.train INFO: CMC curve, Rank-1  :95.2%
+2025-10-23 14:45:28 transreid.train INFO: CMC curve, Rank-5  :98.2%
+2025-10-23 14:45:28 transreid.train INFO: CMC curve, Rank-10 :98.8%
+2025-10-23 14:45:34 transreid.train INFO: Epoch[91] Iter[20/186] Loss: 0.015, Acc: 0.998, Base Lr: 2.78e-05
+2025-10-23 14:45:40 transreid.train INFO: Epoch[91] Iter[40/186] Loss: 0.017, Acc: 0.998, Base Lr: 2.78e-05
+2025-10-23 14:45:45 transreid.train INFO: Epoch[91] Iter[60/186] Loss: 0.016, Acc: 0.999, Base Lr: 2.78e-05
+2025-10-23 14:45:51 transreid.train INFO: Epoch[91] Iter[80/186] Loss: 0.016, Acc: 0.999, Base Lr: 2.78e-05
+2025-10-23 14:45:57 transreid.train INFO: Epoch[91] Iter[100/186] Loss: 0.017, Acc: 0.999, Base Lr: 2.78e-05
+2025-10-23 14:46:02 transreid.train INFO: Epoch[91] Iter[120/186] Loss: 0.016, Acc: 0.999, Base Lr: 2.78e-05
+2025-10-23 14:46:08 transreid.train INFO: Epoch[91] Iter[140/186] Loss: 0.016, Acc: 0.999, Base Lr: 2.78e-05
+2025-10-23 14:46:13 transreid.train INFO: Epoch[91] Iter[160/186] Loss: 0.015, Acc: 0.999, Base Lr: 2.78e-05
+2025-10-23 14:46:19 transreid.train INFO: Epoch[91] Iter[180/186] Loss: 0.014, Acc: 0.999, Base Lr: 2.78e-05
+2025-10-23 14:46:20 transreid.train INFO: Epoch 91 done. Time per epoch: 51.967[s] Speed: 224.1[samples/s]
+2025-10-23 14:46:26 transreid.train INFO: Epoch[92] Iter[20/186] Loss: 0.010, Acc: 1.000, Base Lr: 2.60e-05
+2025-10-23 14:46:29 transreid.train INFO: Epoch[92] Iter[40/186] Loss: 0.015, Acc: 0.999, Base Lr: 2.60e-05
+2025-10-23 14:46:35 transreid.train INFO: Epoch[92] Iter[60/186] Loss: 0.015, Acc: 0.999, Base Lr: 2.60e-05
+2025-10-23 14:46:41 transreid.train INFO: Epoch[92] Iter[80/186] Loss: 0.017, Acc: 0.998, Base Lr: 2.60e-05
+2025-10-23 14:46:46 transreid.train INFO: Epoch[92] Iter[100/186] Loss: 0.016, Acc: 0.999, Base Lr: 2.60e-05
+2025-10-23 14:46:52 transreid.train INFO: Epoch[92] Iter[120/186] Loss: 0.017, Acc: 0.999, Base Lr: 2.60e-05
+2025-10-23 14:46:58 transreid.train INFO: Epoch[92] Iter[140/186] Loss: 0.016, Acc: 0.999, Base Lr: 2.60e-05
+2025-10-23 14:47:03 transreid.train INFO: Epoch[92] Iter[160/186] Loss: 0.016, Acc: 0.999, Base Lr: 2.60e-05
+2025-10-23 14:47:09 transreid.train INFO: Epoch[92] Iter[180/186] Loss: 0.015, Acc: 0.999, Base Lr: 2.60e-05
+2025-10-23 14:47:10 transreid.train INFO: Epoch 92 done. Time per epoch: 50.142[s] Speed: 233.6[samples/s]
+2025-10-23 14:47:16 transreid.train INFO: Epoch[93] Iter[20/186] Loss: 0.022, Acc: 0.997, Base Lr: 2.43e-05
+2025-10-23 14:47:22 transreid.train INFO: Epoch[93] Iter[40/186] Loss: 0.017, Acc: 0.998, Base Lr: 2.43e-05
+2025-10-23 14:47:28 transreid.train INFO: Epoch[93] Iter[60/186] Loss: 0.017, Acc: 0.999, Base Lr: 2.43e-05
+2025-10-23 14:47:33 transreid.train INFO: Epoch[93] Iter[80/186] Loss: 0.018, Acc: 0.999, Base Lr: 2.43e-05
+2025-10-23 14:47:39 transreid.train INFO: Epoch[93] Iter[100/186] Loss: 0.016, Acc: 0.999, Base Lr: 2.43e-05
+2025-10-23 14:47:45 transreid.train INFO: Epoch[93] Iter[120/186] Loss: 0.016, Acc: 0.999, Base Lr: 2.43e-05
+2025-10-23 14:47:50 transreid.train INFO: Epoch[93] Iter[140/186] Loss: 0.015, Acc: 0.999, Base Lr: 2.43e-05
+2025-10-23 14:47:56 transreid.train INFO: Epoch[93] Iter[160/186] Loss: 0.015, Acc: 0.999, Base Lr: 2.43e-05
+2025-10-23 14:48:01 transreid.train INFO: Epoch[93] Iter[180/186] Loss: 0.014, Acc: 0.999, Base Lr: 2.43e-05
+2025-10-23 14:48:02 transreid.train INFO: Epoch 93 done. Time per epoch: 52.532[s] Speed: 223.0[samples/s]
+2025-10-23 14:48:09 transreid.train INFO: Epoch[94] Iter[20/186] Loss: 0.012, Acc: 0.999, Base Lr: 2.26e-05
+2025-10-23 14:48:14 transreid.train INFO: Epoch[94] Iter[40/186] Loss: 0.017, Acc: 0.999, Base Lr: 2.26e-05
+2025-10-23 14:48:20 transreid.train INFO: Epoch[94] Iter[60/186] Loss: 0.017, Acc: 0.999, Base Lr: 2.26e-05
+2025-10-23 14:48:26 transreid.train INFO: Epoch[94] Iter[80/186] Loss: 0.017, Acc: 0.999, Base Lr: 2.26e-05
+2025-10-23 14:48:31 transreid.train INFO: Epoch[94] Iter[100/186] Loss: 0.017, Acc: 0.999, Base Lr: 2.26e-05
+2025-10-23 14:48:37 transreid.train INFO: Epoch[94] Iter[120/186] Loss: 0.016, Acc: 0.999, Base Lr: 2.26e-05
+2025-10-23 14:48:42 transreid.train INFO: Epoch[94] Iter[140/186] Loss: 0.015, Acc: 0.999, Base Lr: 2.26e-05
+2025-10-23 14:48:46 transreid.train INFO: Epoch[94] Iter[160/186] Loss: 0.014, Acc: 0.999, Base Lr: 2.26e-05
+2025-10-23 14:48:52 transreid.train INFO: Epoch[94] Iter[180/186] Loss: 0.013, Acc: 0.999, Base Lr: 2.26e-05
+2025-10-23 14:48:53 transreid.train INFO: Epoch 94 done. Time per epoch: 50.302[s] Speed: 232.8[samples/s]
+2025-10-23 14:48:59 transreid.train INFO: Epoch[95] Iter[20/186] Loss: 0.011, Acc: 0.999, Base Lr: 2.10e-05
+2025-10-23 14:49:05 transreid.train INFO: Epoch[95] Iter[40/186] Loss: 0.014, Acc: 0.999, Base Lr: 2.10e-05
+2025-10-23 14:49:10 transreid.train INFO: Epoch[95] Iter[60/186] Loss: 0.014, Acc: 0.999, Base Lr: 2.10e-05
+2025-10-23 14:49:16 transreid.train INFO: Epoch[95] Iter[80/186] Loss: 0.014, Acc: 0.999, Base Lr: 2.10e-05
+2025-10-23 14:49:22 transreid.train INFO: Epoch[95] Iter[100/186] Loss: 0.014, Acc: 0.999, Base Lr: 2.10e-05
+2025-10-23 14:49:27 transreid.train INFO: Epoch[95] Iter[120/186] Loss: 0.014, Acc: 0.999, Base Lr: 2.10e-05
+2025-10-23 14:49:33 transreid.train INFO: Epoch[95] Iter[140/186] Loss: 0.013, Acc: 0.999, Base Lr: 2.10e-05
+2025-10-23 14:49:38 transreid.train INFO: Epoch[95] Iter[160/186] Loss: 0.013, Acc: 0.999, Base Lr: 2.10e-05
+2025-10-23 14:49:44 transreid.train INFO: Epoch[95] Iter[180/186] Loss: 0.012, Acc: 0.999, Base Lr: 2.10e-05
+2025-10-23 14:49:45 transreid.train INFO: Epoch 95 done. Time per epoch: 52.593[s] Speed: 223.9[samples/s]
+2025-10-23 14:49:51 transreid.train INFO: Epoch[96] Iter[20/186] Loss: 0.013, Acc: 1.000, Base Lr: 1.95e-05
+2025-10-23 14:49:57 transreid.train INFO: Epoch[96] Iter[40/186] Loss: 0.016, Acc: 0.998, Base Lr: 1.95e-05
+2025-10-23 14:50:03 transreid.train INFO: Epoch[96] Iter[60/186] Loss: 0.016, Acc: 0.999, Base Lr: 1.95e-05
+2025-10-23 14:50:08 transreid.train INFO: Epoch[96] Iter[80/186] Loss: 0.015, Acc: 0.999, Base Lr: 1.95e-05
+2025-10-23 14:50:14 transreid.train INFO: Epoch[96] Iter[100/186] Loss: 0.014, Acc: 0.999, Base Lr: 1.95e-05
+2025-10-23 14:50:20 transreid.train INFO: Epoch[96] Iter[120/186] Loss: 0.014, Acc: 0.999, Base Lr: 1.95e-05
+2025-10-23 14:50:25 transreid.train INFO: Epoch[96] Iter[140/186] Loss: 0.013, Acc: 0.999, Base Lr: 1.95e-05
+2025-10-23 14:50:31 transreid.train INFO: Epoch[96] Iter[160/186] Loss: 0.013, Acc: 0.999, Base Lr: 1.95e-05
+2025-10-23 14:50:37 transreid.train INFO: Epoch[96] Iter[180/186] Loss: 0.013, Acc: 0.999, Base Lr: 1.95e-05
+2025-10-23 14:50:38 transreid.train INFO: Epoch 96 done. Time per epoch: 52.433[s] Speed: 224.6[samples/s]
+2025-10-23 14:50:44 transreid.train INFO: Epoch[97] Iter[20/186] Loss: 0.015, Acc: 0.998, Base Lr: 1.80e-05
+2025-10-23 14:50:50 transreid.train INFO: Epoch[97] Iter[40/186] Loss: 0.015, Acc: 0.999, Base Lr: 1.80e-05
+2025-10-23 14:50:56 transreid.train INFO: Epoch[97] Iter[60/186] Loss: 0.016, Acc: 0.998, Base Lr: 1.80e-05
+2025-10-23 14:50:59 transreid.train INFO: Epoch[97] Iter[80/186] Loss: 0.017, Acc: 0.998, Base Lr: 1.80e-05
+2025-10-23 14:51:05 transreid.train INFO: Epoch[97] Iter[100/186] Loss: 0.015, Acc: 0.998, Base Lr: 1.80e-05
+2025-10-23 14:51:11 transreid.train INFO: Epoch[97] Iter[120/186] Loss: 0.015, Acc: 0.999, Base Lr: 1.80e-05
+2025-10-23 14:51:16 transreid.train INFO: Epoch[97] Iter[140/186] Loss: 0.014, Acc: 0.999, Base Lr: 1.80e-05
+2025-10-23 14:51:22 transreid.train INFO: Epoch[97] Iter[160/186] Loss: 0.014, Acc: 0.999, Base Lr: 1.80e-05
+2025-10-23 14:51:27 transreid.train INFO: Epoch[97] Iter[180/186] Loss: 0.013, Acc: 0.999, Base Lr: 1.80e-05
+2025-10-23 14:51:28 transreid.train INFO: Epoch 97 done. Time per epoch: 50.334[s] Speed: 231.4[samples/s]
+2025-10-23 14:51:34 transreid.train INFO: Epoch[98] Iter[20/186] Loss: 0.018, Acc: 0.998, Base Lr: 1.65e-05
+2025-10-23 14:51:40 transreid.train INFO: Epoch[98] Iter[40/186] Loss: 0.017, Acc: 0.997, Base Lr: 1.65e-05
+2025-10-23 14:51:46 transreid.train INFO: Epoch[98] Iter[60/186] Loss: 0.016, Acc: 0.998, Base Lr: 1.65e-05
+2025-10-23 14:51:51 transreid.train INFO: Epoch[98] Iter[80/186] Loss: 0.016, Acc: 0.998, Base Lr: 1.65e-05
+2025-10-23 14:51:57 transreid.train INFO: Epoch[98] Iter[100/186] Loss: 0.014, Acc: 0.998, Base Lr: 1.65e-05
+2025-10-23 14:52:02 transreid.train INFO: Epoch[98] Iter[120/186] Loss: 0.014, Acc: 0.998, Base Lr: 1.65e-05
+2025-10-23 14:52:08 transreid.train INFO: Epoch[98] Iter[140/186] Loss: 0.013, Acc: 0.999, Base Lr: 1.65e-05
+2025-10-23 14:52:14 transreid.train INFO: Epoch[98] Iter[160/186] Loss: 0.013, Acc: 0.999, Base Lr: 1.65e-05
+2025-10-23 14:52:19 transreid.train INFO: Epoch[98] Iter[180/186] Loss: 0.012, Acc: 0.999, Base Lr: 1.65e-05
+2025-10-23 14:52:20 transreid.train INFO: Epoch 98 done. Time per epoch: 52.275[s] Speed: 224.0[samples/s]
+2025-10-23 14:52:26 transreid.train INFO: Epoch[99] Iter[20/186] Loss: 0.016, Acc: 0.999, Base Lr: 1.51e-05
+2025-10-23 14:52:32 transreid.train INFO: Epoch[99] Iter[40/186] Loss: 0.017, Acc: 0.999, Base Lr: 1.51e-05
+2025-10-23 14:52:38 transreid.train INFO: Epoch[99] Iter[60/186] Loss: 0.017, Acc: 0.998, Base Lr: 1.51e-05
+2025-10-23 14:52:43 transreid.train INFO: Epoch[99] Iter[80/186] Loss: 0.018, Acc: 0.998, Base Lr: 1.51e-05
+2025-10-23 14:52:49 transreid.train INFO: Epoch[99] Iter[100/186] Loss: 0.016, Acc: 0.998, Base Lr: 1.51e-05
+2025-10-23 14:52:55 transreid.train INFO: Epoch[99] Iter[120/186] Loss: 0.017, Acc: 0.998, Base Lr: 1.51e-05
+2025-10-23 14:53:00 transreid.train INFO: Epoch[99] Iter[140/186] Loss: 0.017, Acc: 0.998, Base Lr: 1.51e-05
+2025-10-23 14:53:06 transreid.train INFO: Epoch[99] Iter[160/186] Loss: 0.016, Acc: 0.998, Base Lr: 1.51e-05
+2025-10-23 14:53:12 transreid.train INFO: Epoch[99] Iter[180/186] Loss: 0.016, Acc: 0.998, Base Lr: 1.51e-05
+2025-10-23 14:53:12 transreid.train INFO: Epoch 99 done. Time per epoch: 52.044[s] Speed: 225.0[samples/s]
+2025-10-23 14:53:17 transreid.train INFO: Epoch[100] Iter[20/186] Loss: 0.014, Acc: 0.999, Base Lr: 1.38e-05
+2025-10-23 14:53:23 transreid.train INFO: Epoch[100] Iter[40/186] Loss: 0.016, Acc: 0.998, Base Lr: 1.38e-05
+2025-10-23 14:53:29 transreid.train INFO: Epoch[100] Iter[60/186] Loss: 0.014, Acc: 0.999, Base Lr: 1.38e-05
+2025-10-23 14:53:34 transreid.train INFO: Epoch[100] Iter[80/186] Loss: 0.014, Acc: 0.999, Base Lr: 1.38e-05
+2025-10-23 14:53:40 transreid.train INFO: Epoch[100] Iter[100/186] Loss: 0.014, Acc: 0.999, Base Lr: 1.38e-05
+2025-10-23 14:53:45 transreid.train INFO: Epoch[100] Iter[120/186] Loss: 0.013, Acc: 0.999, Base Lr: 1.38e-05
+2025-10-23 14:53:51 transreid.train INFO: Epoch[100] Iter[140/186] Loss: 0.013, Acc: 0.999, Base Lr: 1.38e-05
+2025-10-23 14:53:57 transreid.train INFO: Epoch[100] Iter[160/186] Loss: 0.013, Acc: 0.999, Base Lr: 1.38e-05
+2025-10-23 14:54:02 transreid.train INFO: Epoch[100] Iter[180/186] Loss: 0.012, Acc: 0.999, Base Lr: 1.38e-05
+2025-10-23 14:54:03 transreid.train INFO: Epoch 100 done. Time per epoch: 50.941[s] Speed: 229.9[samples/s]
+2025-10-23 14:54:36 transreid.train INFO: Validation Results - Epoch: 100
+2025-10-23 14:54:36 transreid.train INFO: mAP: 89.2%
+2025-10-23 14:54:36 transreid.train INFO: CMC curve, Rank-1  :95.1%
+2025-10-23 14:54:36 transreid.train INFO: CMC curve, Rank-5  :98.3%
+2025-10-23 14:54:36 transreid.train INFO: CMC curve, Rank-10 :98.9%
+2025-10-23 14:54:42 transreid.train INFO: Epoch[101] Iter[20/186] Loss: 0.018, Acc: 0.999, Base Lr: 1.25e-05
+2025-10-23 14:54:48 transreid.train INFO: Epoch[101] Iter[40/186] Loss: 0.016, Acc: 0.999, Base Lr: 1.25e-05
+2025-10-23 14:54:53 transreid.train INFO: Epoch[101] Iter[60/186] Loss: 0.014, Acc: 0.999, Base Lr: 1.25e-05
+2025-10-23 14:54:59 transreid.train INFO: Epoch[101] Iter[80/186] Loss: 0.013, Acc: 0.999, Base Lr: 1.25e-05
+2025-10-23 14:55:05 transreid.train INFO: Epoch[101] Iter[100/186] Loss: 0.012, Acc: 0.999, Base Lr: 1.25e-05
+2025-10-23 14:55:10 transreid.train INFO: Epoch[101] Iter[120/186] Loss: 0.012, Acc: 0.999, Base Lr: 1.25e-05
+2025-10-23 14:55:16 transreid.train INFO: Epoch[101] Iter[140/186] Loss: 0.012, Acc: 0.999, Base Lr: 1.25e-05
+2025-10-23 14:55:22 transreid.train INFO: Epoch[101] Iter[160/186] Loss: 0.012, Acc: 0.999, Base Lr: 1.25e-05
+2025-10-23 14:55:27 transreid.train INFO: Epoch[101] Iter[180/186] Loss: 0.011, Acc: 0.999, Base Lr: 1.25e-05
+2025-10-23 14:55:28 transreid.train INFO: Epoch 101 done. Time per epoch: 51.939[s] Speed: 225.5[samples/s]
+2025-10-23 14:55:33 transreid.train INFO: Epoch[102] Iter[20/186] Loss: 0.018, Acc: 0.997, Base Lr: 1.13e-05
+2025-10-23 14:55:39 transreid.train INFO: Epoch[102] Iter[40/186] Loss: 0.016, Acc: 0.997, Base Lr: 1.13e-05
+2025-10-23 14:55:44 transreid.train INFO: Epoch[102] Iter[60/186] Loss: 0.015, Acc: 0.997, Base Lr: 1.13e-05
+2025-10-23 14:55:50 transreid.train INFO: Epoch[102] Iter[80/186] Loss: 0.014, Acc: 0.998, Base Lr: 1.13e-05
+2025-10-23 14:55:56 transreid.train INFO: Epoch[102] Iter[100/186] Loss: 0.014, Acc: 0.998, Base Lr: 1.13e-05
+2025-10-23 14:56:01 transreid.train INFO: Epoch[102] Iter[120/186] Loss: 0.013, Acc: 0.998, Base Lr: 1.13e-05
+2025-10-23 14:56:07 transreid.train INFO: Epoch[102] Iter[140/186] Loss: 0.012, Acc: 0.999, Base Lr: 1.13e-05
+2025-10-23 14:56:13 transreid.train INFO: Epoch[102] Iter[160/186] Loss: 0.012, Acc: 0.999, Base Lr: 1.13e-05
+2025-10-23 14:56:18 transreid.train INFO: Epoch[102] Iter[180/186] Loss: 0.011, Acc: 0.999, Base Lr: 1.13e-05
+2025-10-23 14:56:19 transreid.train INFO: Epoch 102 done. Time per epoch: 51.443[s] Speed: 227.7[samples/s]
+2025-10-23 14:56:25 transreid.train INFO: Epoch[103] Iter[20/186] Loss: 0.014, Acc: 0.998, Base Lr: 1.01e-05
+2025-10-23 14:56:31 transreid.train INFO: Epoch[103] Iter[40/186] Loss: 0.014, Acc: 0.998, Base Lr: 1.01e-05
+2025-10-23 14:56:37 transreid.train INFO: Epoch[103] Iter[60/186] Loss: 0.013, Acc: 0.999, Base Lr: 1.01e-05
+2025-10-23 14:56:42 transreid.train INFO: Epoch[103] Iter[80/186] Loss: 0.014, Acc: 0.999, Base Lr: 1.01e-05
+2025-10-23 14:56:48 transreid.train INFO: Epoch[103] Iter[100/186] Loss: 0.015, Acc: 0.999, Base Lr: 1.01e-05
+2025-10-23 14:56:54 transreid.train INFO: Epoch[103] Iter[120/186] Loss: 0.014, Acc: 0.999, Base Lr: 1.01e-05
+2025-10-23 14:56:59 transreid.train INFO: Epoch[103] Iter[140/186] Loss: 0.014, Acc: 0.999, Base Lr: 1.01e-05
+2025-10-23 14:57:05 transreid.train INFO: Epoch[103] Iter[160/186] Loss: 0.013, Acc: 0.999, Base Lr: 1.01e-05
+2025-10-23 14:57:11 transreid.train INFO: Epoch[103] Iter[180/186] Loss: 0.013, Acc: 0.999, Base Lr: 1.01e-05
+2025-10-23 14:57:11 transreid.train INFO: Epoch 103 done. Time per epoch: 52.296[s] Speed: 224.0[samples/s]
+2025-10-23 14:57:18 transreid.train INFO: Epoch[104] Iter[20/186] Loss: 0.012, Acc: 1.000, Base Lr: 9.03e-06
+2025-10-23 14:57:23 transreid.train INFO: Epoch[104] Iter[40/186] Loss: 0.019, Acc: 0.998, Base Lr: 9.03e-06
+2025-10-23 14:57:29 transreid.train INFO: Epoch[104] Iter[60/186] Loss: 0.018, Acc: 0.998, Base Lr: 9.03e-06
+2025-10-23 14:57:34 transreid.train INFO: Epoch[104] Iter[80/186] Loss: 0.017, Acc: 0.998, Base Lr: 9.03e-06
+2025-10-23 14:57:40 transreid.train INFO: Epoch[104] Iter[100/186] Loss: 0.015, Acc: 0.999, Base Lr: 9.03e-06
+2025-10-23 14:57:44 transreid.train INFO: Epoch[104] Iter[120/186] Loss: 0.014, Acc: 0.999, Base Lr: 9.03e-06
+2025-10-23 14:57:49 transreid.train INFO: Epoch[104] Iter[140/186] Loss: 0.014, Acc: 0.999, Base Lr: 9.03e-06
+2025-10-23 14:57:55 transreid.train INFO: Epoch[104] Iter[160/186] Loss: 0.013, Acc: 0.999, Base Lr: 9.03e-06
+2025-10-23 14:58:01 transreid.train INFO: Epoch[104] Iter[180/186] Loss: 0.012, Acc: 0.999, Base Lr: 9.03e-06
+2025-10-23 14:58:02 transreid.train INFO: Epoch 104 done. Time per epoch: 50.012[s] Speed: 234.2[samples/s]
+2025-10-23 14:58:08 transreid.train INFO: Epoch[105] Iter[20/186] Loss: 0.021, Acc: 0.998, Base Lr: 8.00e-06
+2025-10-23 14:58:13 transreid.train INFO: Epoch[105] Iter[40/186] Loss: 0.017, Acc: 0.998, Base Lr: 8.00e-06
+2025-10-23 14:58:19 transreid.train INFO: Epoch[105] Iter[60/186] Loss: 0.015, Acc: 0.999, Base Lr: 8.00e-06
+2025-10-23 14:58:25 transreid.train INFO: Epoch[105] Iter[80/186] Loss: 0.015, Acc: 0.999, Base Lr: 8.00e-06
+2025-10-23 14:58:30 transreid.train INFO: Epoch[105] Iter[100/186] Loss: 0.014, Acc: 0.999, Base Lr: 8.00e-06
+2025-10-23 14:58:36 transreid.train INFO: Epoch[105] Iter[120/186] Loss: 0.014, Acc: 0.999, Base Lr: 8.00e-06
+2025-10-23 14:58:42 transreid.train INFO: Epoch[105] Iter[140/186] Loss: 0.013, Acc: 0.999, Base Lr: 8.00e-06
+2025-10-23 14:58:47 transreid.train INFO: Epoch[105] Iter[160/186] Loss: 0.013, Acc: 0.999, Base Lr: 8.00e-06
+2025-10-23 14:58:53 transreid.train INFO: Epoch[105] Iter[180/186] Loss: 0.013, Acc: 0.999, Base Lr: 8.00e-06
+2025-10-23 14:58:54 transreid.train INFO: Epoch 105 done. Time per epoch: 52.530[s] Speed: 224.2[samples/s]
+2025-10-23 14:59:00 transreid.train INFO: Epoch[106] Iter[20/186] Loss: 0.015, Acc: 0.998, Base Lr: 7.03e-06
+2025-10-23 14:59:06 transreid.train INFO: Epoch[106] Iter[40/186] Loss: 0.014, Acc: 0.999, Base Lr: 7.03e-06
+2025-10-23 14:59:12 transreid.train INFO: Epoch[106] Iter[60/186] Loss: 0.014, Acc: 0.999, Base Lr: 7.03e-06
+2025-10-23 14:59:17 transreid.train INFO: Epoch[106] Iter[80/186] Loss: 0.013, Acc: 0.999, Base Lr: 7.03e-06
+2025-10-23 14:59:23 transreid.train INFO: Epoch[106] Iter[100/186] Loss: 0.013, Acc: 0.999, Base Lr: 7.03e-06
+2025-10-23 14:59:29 transreid.train INFO: Epoch[106] Iter[120/186] Loss: 0.013, Acc: 0.999, Base Lr: 7.03e-06
+2025-10-23 14:59:34 transreid.train INFO: Epoch[106] Iter[140/186] Loss: 0.013, Acc: 0.999, Base Lr: 7.03e-06
+2025-10-23 14:59:40 transreid.train INFO: Epoch[106] Iter[160/186] Loss: 0.012, Acc: 0.999, Base Lr: 7.03e-06
+2025-10-23 14:59:45 transreid.train INFO: Epoch[106] Iter[180/186] Loss: 0.012, Acc: 0.999, Base Lr: 7.03e-06
+2025-10-23 14:59:46 transreid.train INFO: Epoch 106 done. Time per epoch: 52.215[s] Speed: 224.3[samples/s]
+2025-10-23 14:59:52 transreid.train INFO: Epoch[107] Iter[20/186] Loss: 0.028, Acc: 0.997, Base Lr: 6.12e-06
+2025-10-23 14:59:58 transreid.train INFO: Epoch[107] Iter[40/186] Loss: 0.021, Acc: 0.998, Base Lr: 6.12e-06
+2025-10-23 15:00:02 transreid.train INFO: Epoch[107] Iter[60/186] Loss: 0.019, Acc: 0.998, Base Lr: 6.12e-06
+2025-10-23 15:00:07 transreid.train INFO: Epoch[107] Iter[80/186] Loss: 0.017, Acc: 0.998, Base Lr: 6.12e-06
+2025-10-23 15:00:13 transreid.train INFO: Epoch[107] Iter[100/186] Loss: 0.015, Acc: 0.998, Base Lr: 6.12e-06
+2025-10-23 15:00:19 transreid.train INFO: Epoch[107] Iter[120/186] Loss: 0.014, Acc: 0.999, Base Lr: 6.12e-06
+2025-10-23 15:00:24 transreid.train INFO: Epoch[107] Iter[140/186] Loss: 0.014, Acc: 0.999, Base Lr: 6.12e-06
+2025-10-23 15:00:30 transreid.train INFO: Epoch[107] Iter[160/186] Loss: 0.015, Acc: 0.998, Base Lr: 6.12e-06
+2025-10-23 15:00:35 transreid.train INFO: Epoch[107] Iter[180/186] Loss: 0.015, Acc: 0.998, Base Lr: 6.12e-06
+2025-10-23 15:00:36 transreid.train INFO: Epoch 107 done. Time per epoch: 50.150[s] Speed: 233.5[samples/s]
+2025-10-23 15:00:43 transreid.train INFO: Epoch[108] Iter[20/186] Loss: 0.013, Acc: 0.999, Base Lr: 5.28e-06
+2025-10-23 15:00:48 transreid.train INFO: Epoch[108] Iter[40/186] Loss: 0.018, Acc: 0.998, Base Lr: 5.28e-06
+2025-10-23 15:00:54 transreid.train INFO: Epoch[108] Iter[60/186] Loss: 0.015, Acc: 0.998, Base Lr: 5.28e-06
+2025-10-23 15:00:59 transreid.train INFO: Epoch[108] Iter[80/186] Loss: 0.014, Acc: 0.998, Base Lr: 5.28e-06
+2025-10-23 15:01:05 transreid.train INFO: Epoch[108] Iter[100/186] Loss: 0.013, Acc: 0.999, Base Lr: 5.28e-06
+2025-10-23 15:01:11 transreid.train INFO: Epoch[108] Iter[120/186] Loss: 0.013, Acc: 0.999, Base Lr: 5.28e-06
+2025-10-23 15:01:16 transreid.train INFO: Epoch[108] Iter[140/186] Loss: 0.013, Acc: 0.999, Base Lr: 5.28e-06
+2025-10-23 15:01:22 transreid.train INFO: Epoch[108] Iter[160/186] Loss: 0.012, Acc: 0.999, Base Lr: 5.28e-06
+2025-10-23 15:01:28 transreid.train INFO: Epoch[108] Iter[180/186] Loss: 0.012, Acc: 0.999, Base Lr: 5.28e-06
+2025-10-23 15:01:29 transreid.train INFO: Epoch 108 done. Time per epoch: 52.225[s] Speed: 224.3[samples/s]
+2025-10-23 15:01:35 transreid.train INFO: Epoch[109] Iter[20/186] Loss: 0.016, Acc: 0.999, Base Lr: 4.51e-06
+2025-10-23 15:01:40 transreid.train INFO: Epoch[109] Iter[40/186] Loss: 0.017, Acc: 0.999, Base Lr: 4.51e-06
+2025-10-23 15:01:46 transreid.train INFO: Epoch[109] Iter[60/186] Loss: 0.015, Acc: 0.999, Base Lr: 4.51e-06
+2025-10-23 15:01:52 transreid.train INFO: Epoch[109] Iter[80/186] Loss: 0.013, Acc: 0.999, Base Lr: 4.51e-06
+2025-10-23 15:01:57 transreid.train INFO: Epoch[109] Iter[100/186] Loss: 0.012, Acc: 1.000, Base Lr: 4.51e-06
+2025-10-23 15:02:03 transreid.train INFO: Epoch[109] Iter[120/186] Loss: 0.011, Acc: 0.999, Base Lr: 4.51e-06
+2025-10-23 15:02:09 transreid.train INFO: Epoch[109] Iter[140/186] Loss: 0.012, Acc: 0.999, Base Lr: 4.51e-06
+2025-10-23 15:02:15 transreid.train INFO: Epoch[109] Iter[160/186] Loss: 0.011, Acc: 0.999, Base Lr: 4.51e-06
+2025-10-23 15:02:18 transreid.train INFO: Epoch[109] Iter[180/186] Loss: 0.011, Acc: 0.999, Base Lr: 4.51e-06
+2025-10-23 15:02:19 transreid.train INFO: Epoch 109 done. Time per epoch: 50.255[s] Speed: 233.0[samples/s]
+2025-10-23 15:02:25 transreid.train INFO: Epoch[110] Iter[20/186] Loss: 0.013, Acc: 0.999, Base Lr: 3.80e-06
+2025-10-23 15:02:31 transreid.train INFO: Epoch[110] Iter[40/186] Loss: 0.013, Acc: 0.999, Base Lr: 3.80e-06
+2025-10-23 15:02:36 transreid.train INFO: Epoch[110] Iter[60/186] Loss: 0.014, Acc: 0.999, Base Lr: 3.80e-06
+2025-10-23 15:02:42 transreid.train INFO: Epoch[110] Iter[80/186] Loss: 0.013, Acc: 0.999, Base Lr: 3.80e-06
+2025-10-23 15:02:48 transreid.train INFO: Epoch[110] Iter[100/186] Loss: 0.012, Acc: 0.999, Base Lr: 3.80e-06
+2025-10-23 15:02:53 transreid.train INFO: Epoch[110] Iter[120/186] Loss: 0.012, Acc: 0.999, Base Lr: 3.80e-06
+2025-10-23 15:02:59 transreid.train INFO: Epoch[110] Iter[140/186] Loss: 0.012, Acc: 0.999, Base Lr: 3.80e-06
+2025-10-23 15:03:04 transreid.train INFO: Epoch[110] Iter[160/186] Loss: 0.012, Acc: 0.999, Base Lr: 3.80e-06
+2025-10-23 15:03:10 transreid.train INFO: Epoch[110] Iter[180/186] Loss: 0.011, Acc: 0.999, Base Lr: 3.80e-06
+2025-10-23 15:03:11 transreid.train INFO: Epoch 110 done. Time per epoch: 52.082[s] Speed: 224.9[samples/s]
+2025-10-23 15:03:44 transreid.train INFO: Validation Results - Epoch: 110
+2025-10-23 15:03:44 transreid.train INFO: mAP: 89.2%
+2025-10-23 15:03:44 transreid.train INFO: CMC curve, Rank-1  :95.1%
+2025-10-23 15:03:44 transreid.train INFO: CMC curve, Rank-5  :98.5%
+2025-10-23 15:03:44 transreid.train INFO: CMC curve, Rank-10 :99.0%
+2025-10-23 15:03:50 transreid.train INFO: Epoch[111] Iter[20/186] Loss: 0.013, Acc: 0.999, Base Lr: 3.16e-06
+2025-10-23 15:03:56 transreid.train INFO: Epoch[111] Iter[40/186] Loss: 0.013, Acc: 0.999, Base Lr: 3.16e-06
+2025-10-23 15:04:02 transreid.train INFO: Epoch[111] Iter[60/186] Loss: 0.013, Acc: 0.998, Base Lr: 3.16e-06
+2025-10-23 15:04:07 transreid.train INFO: Epoch[111] Iter[80/186] Loss: 0.012, Acc: 0.999, Base Lr: 3.16e-06
+2025-10-23 15:04:13 transreid.train INFO: Epoch[111] Iter[100/186] Loss: 0.012, Acc: 0.999, Base Lr: 3.16e-06
+2025-10-23 15:04:19 transreid.train INFO: Epoch[111] Iter[120/186] Loss: 0.011, Acc: 0.999, Base Lr: 3.16e-06
+2025-10-23 15:04:24 transreid.train INFO: Epoch[111] Iter[140/186] Loss: 0.012, Acc: 0.999, Base Lr: 3.16e-06
+2025-10-23 15:04:29 transreid.train INFO: Epoch[111] Iter[160/186] Loss: 0.012, Acc: 0.999, Base Lr: 3.16e-06
+2025-10-23 15:04:33 transreid.train INFO: Epoch[111] Iter[180/186] Loss: 0.012, Acc: 0.999, Base Lr: 3.16e-06
+2025-10-23 15:04:34 transreid.train INFO: Epoch 111 done. Time per epoch: 50.283[s] Speed: 232.9[samples/s]
+2025-10-23 15:04:41 transreid.train INFO: Epoch[112] Iter[20/186] Loss: 0.019, Acc: 0.998, Base Lr: 2.58e-06
+2025-10-23 15:04:46 transreid.train INFO: Epoch[112] Iter[40/186] Loss: 0.015, Acc: 0.998, Base Lr: 2.58e-06
+2025-10-23 15:04:52 transreid.train INFO: Epoch[112] Iter[60/186] Loss: 0.013, Acc: 0.999, Base Lr: 2.58e-06
+2025-10-23 15:04:58 transreid.train INFO: Epoch[112] Iter[80/186] Loss: 0.013, Acc: 0.999, Base Lr: 2.58e-06
+2025-10-23 15:05:03 transreid.train INFO: Epoch[112] Iter[100/186] Loss: 0.013, Acc: 0.999, Base Lr: 2.58e-06
+2025-10-23 15:05:09 transreid.train INFO: Epoch[112] Iter[120/186] Loss: 0.013, Acc: 0.999, Base Lr: 2.58e-06
+2025-10-23 15:05:14 transreid.train INFO: Epoch[112] Iter[140/186] Loss: 0.012, Acc: 0.999, Base Lr: 2.58e-06
+2025-10-23 15:05:20 transreid.train INFO: Epoch[112] Iter[160/186] Loss: 0.013, Acc: 0.999, Base Lr: 2.58e-06
+2025-10-23 15:05:26 transreid.train INFO: Epoch[112] Iter[180/186] Loss: 0.013, Acc: 0.999, Base Lr: 2.58e-06
+2025-10-23 15:05:27 transreid.train INFO: Epoch 112 done. Time per epoch: 52.456[s] Speed: 223.3[samples/s]
+2025-10-23 15:05:33 transreid.train INFO: Epoch[113] Iter[20/186] Loss: 0.018, Acc: 1.000, Base Lr: 2.07e-06
+2025-10-23 15:05:39 transreid.train INFO: Epoch[113] Iter[40/186] Loss: 0.017, Acc: 0.998, Base Lr: 2.07e-06
+2025-10-23 15:05:44 transreid.train INFO: Epoch[113] Iter[60/186] Loss: 0.017, Acc: 0.998, Base Lr: 2.07e-06
+2025-10-23 15:05:50 transreid.train INFO: Epoch[113] Iter[80/186] Loss: 0.016, Acc: 0.998, Base Lr: 2.07e-06
+2025-10-23 15:05:55 transreid.train INFO: Epoch[113] Iter[100/186] Loss: 0.016, Acc: 0.998, Base Lr: 2.07e-06
+2025-10-23 15:06:01 transreid.train INFO: Epoch[113] Iter[120/186] Loss: 0.016, Acc: 0.998, Base Lr: 2.07e-06
+2025-10-23 15:06:07 transreid.train INFO: Epoch[113] Iter[140/186] Loss: 0.015, Acc: 0.998, Base Lr: 2.07e-06
+2025-10-23 15:06:12 transreid.train INFO: Epoch[113] Iter[160/186] Loss: 0.015, Acc: 0.998, Base Lr: 2.07e-06
+2025-10-23 15:06:18 transreid.train INFO: Epoch[113] Iter[180/186] Loss: 0.015, Acc: 0.998, Base Lr: 2.07e-06
+2025-10-23 15:06:19 transreid.train INFO: Epoch 113 done. Time per epoch: 52.437[s] Speed: 224.6[samples/s]
+2025-10-23 15:06:25 transreid.train INFO: Epoch[114] Iter[20/186] Loss: 0.020, Acc: 0.998, Base Lr: 1.63e-06
+2025-10-23 15:06:31 transreid.train INFO: Epoch[114] Iter[40/186] Loss: 0.018, Acc: 0.999, Base Lr: 1.63e-06
+2025-10-23 15:06:37 transreid.train INFO: Epoch[114] Iter[60/186] Loss: 0.016, Acc: 0.999, Base Lr: 1.63e-06
+2025-10-23 15:06:42 transreid.train INFO: Epoch[114] Iter[80/186] Loss: 0.015, Acc: 0.999, Base Lr: 1.63e-06
+2025-10-23 15:06:46 transreid.train INFO: Epoch[114] Iter[100/186] Loss: 0.014, Acc: 0.999, Base Lr: 1.63e-06
+2025-10-23 15:06:52 transreid.train INFO: Epoch[114] Iter[120/186] Loss: 0.013, Acc: 0.999, Base Lr: 1.63e-06
+2025-10-23 15:06:58 transreid.train INFO: Epoch[114] Iter[140/186] Loss: 0.013, Acc: 0.999, Base Lr: 1.63e-06
+2025-10-23 15:07:05 transreid.train INFO: Epoch[114] Iter[160/186] Loss: 0.012, Acc: 0.999, Base Lr: 1.63e-06
+2025-10-23 15:07:11 transreid.train INFO: Epoch[114] Iter[180/186] Loss: 0.012, Acc: 0.999, Base Lr: 1.63e-06
+2025-10-23 15:07:12 transreid.train INFO: Epoch 114 done. Time per epoch: 52.841[s] Speed: 221.6[samples/s]
+2025-10-23 15:07:19 transreid.train INFO: Epoch[115] Iter[20/186] Loss: 0.011, Acc: 0.999, Base Lr: 1.25e-06
+2025-10-23 15:07:26 transreid.train INFO: Epoch[115] Iter[40/186] Loss: 0.011, Acc: 0.999, Base Lr: 1.25e-06
+2025-10-23 15:07:32 transreid.train INFO: Epoch[115] Iter[60/186] Loss: 0.012, Acc: 0.999, Base Lr: 1.25e-06
+2025-10-23 15:07:39 transreid.train INFO: Epoch[115] Iter[80/186] Loss: 0.012, Acc: 0.999, Base Lr: 1.25e-06
+2025-10-23 15:07:45 transreid.train INFO: Epoch[115] Iter[100/186] Loss: 0.011, Acc: 0.999, Base Lr: 1.25e-06
+2025-10-23 15:07:52 transreid.train INFO: Epoch[115] Iter[120/186] Loss: 0.011, Acc: 0.999, Base Lr: 1.25e-06
+2025-10-23 15:07:58 transreid.train INFO: Epoch[115] Iter[140/186] Loss: 0.010, Acc: 0.999, Base Lr: 1.25e-06
+2025-10-23 15:08:05 transreid.train INFO: Epoch[115] Iter[160/186] Loss: 0.010, Acc: 0.999, Base Lr: 1.25e-06
+2025-10-23 15:08:12 transreid.train INFO: Epoch[115] Iter[180/186] Loss: 0.010, Acc: 0.999, Base Lr: 1.25e-06
+2025-10-23 15:08:13 transreid.train INFO: Epoch 115 done. Time per epoch: 61.093[s] Speed: 192.8[samples/s]
+2025-10-23 15:08:20 transreid.train INFO: Epoch[116] Iter[20/186] Loss: 0.013, Acc: 0.999, Base Lr: 9.47e-07
+2025-10-23 15:08:27 transreid.train INFO: Epoch[116] Iter[40/186] Loss: 0.011, Acc: 0.999, Base Lr: 9.47e-07
+2025-10-23 15:08:33 transreid.train INFO: Epoch[116] Iter[60/186] Loss: 0.010, Acc: 0.999, Base Lr: 9.47e-07
+2025-10-23 15:08:40 transreid.train INFO: Epoch[116] Iter[80/186] Loss: 0.009, Acc: 1.000, Base Lr: 9.47e-07
+2025-10-23 15:08:46 transreid.train INFO: Epoch[116] Iter[100/186] Loss: 0.010, Acc: 0.999, Base Lr: 9.47e-07
+2025-10-23 15:08:53 transreid.train INFO: Epoch[116] Iter[120/186] Loss: 0.010, Acc: 0.999, Base Lr: 9.47e-07
+2025-10-23 15:08:57 transreid.train INFO: Epoch[116] Iter[140/186] Loss: 0.010, Acc: 0.999, Base Lr: 9.47e-07
+2025-10-23 15:09:00 transreid.train INFO: Epoch[116] Iter[160/186] Loss: 0.010, Acc: 0.999, Base Lr: 9.47e-07
+2025-10-23 15:09:03 transreid.train INFO: Epoch[116] Iter[180/186] Loss: 0.010, Acc: 0.999, Base Lr: 9.47e-07
+2025-10-23 15:09:04 transreid.train INFO: Epoch 116 done. Time per epoch: 50.795[s] Speed: 230.6[samples/s]
+2025-10-23 15:09:08 transreid.train INFO: Epoch[117] Iter[20/186] Loss: 0.014, Acc: 0.998, Base Lr: 7.08e-07
+2025-10-23 15:09:11 transreid.train INFO: Epoch[117] Iter[40/186] Loss: 0.014, Acc: 0.999, Base Lr: 7.08e-07
+2025-10-23 15:09:14 transreid.train INFO: Epoch[117] Iter[60/186] Loss: 0.013, Acc: 0.999, Base Lr: 7.08e-07
+2025-10-23 15:09:17 transreid.train INFO: Epoch[117] Iter[80/186] Loss: 0.011, Acc: 0.999, Base Lr: 7.08e-07
+2025-10-23 15:09:21 transreid.train INFO: Epoch[117] Iter[100/186] Loss: 0.011, Acc: 0.999, Base Lr: 7.08e-07
+2025-10-23 15:09:24 transreid.train INFO: Epoch[117] Iter[120/186] Loss: 0.012, Acc: 0.999, Base Lr: 7.08e-07
+2025-10-23 15:09:27 transreid.train INFO: Epoch[117] Iter[140/186] Loss: 0.011, Acc: 0.999, Base Lr: 7.08e-07
+2025-10-23 15:09:30 transreid.train INFO: Epoch[117] Iter[160/186] Loss: 0.011, Acc: 0.999, Base Lr: 7.08e-07
+2025-10-23 15:09:33 transreid.train INFO: Epoch[117] Iter[180/186] Loss: 0.011, Acc: 0.999, Base Lr: 7.08e-07
+2025-10-23 15:09:34 transreid.train INFO: Epoch 117 done. Time per epoch: 29.788[s] Speed: 393.2[samples/s]
+2025-10-23 15:09:37 transreid.train INFO: Epoch[118] Iter[20/186] Loss: 0.015, Acc: 0.998, Base Lr: 5.37e-07
+2025-10-23 15:09:41 transreid.train INFO: Epoch[118] Iter[40/186] Loss: 0.020, Acc: 0.998, Base Lr: 5.37e-07
+2025-10-23 15:09:44 transreid.train INFO: Epoch[118] Iter[60/186] Loss: 0.016, Acc: 0.998, Base Lr: 5.37e-07
+2025-10-23 15:09:47 transreid.train INFO: Epoch[118] Iter[80/186] Loss: 0.014, Acc: 0.999, Base Lr: 5.37e-07
+2025-10-23 15:09:50 transreid.train INFO: Epoch[118] Iter[100/186] Loss: 0.014, Acc: 0.999, Base Lr: 5.37e-07
+2025-10-23 15:09:53 transreid.train INFO: Epoch[118] Iter[120/186] Loss: 0.013, Acc: 0.999, Base Lr: 5.37e-07
+2025-10-23 15:09:57 transreid.train INFO: Epoch[118] Iter[140/186] Loss: 0.013, Acc: 0.999, Base Lr: 5.37e-07
+2025-10-23 15:10:00 transreid.train INFO: Epoch[118] Iter[160/186] Loss: 0.012, Acc: 0.999, Base Lr: 5.37e-07
+2025-10-23 15:10:03 transreid.train INFO: Epoch[118] Iter[180/186] Loss: 0.012, Acc: 0.999, Base Lr: 5.37e-07
+2025-10-23 15:10:04 transreid.train INFO: Epoch 118 done. Time per epoch: 29.889[s] Speed: 394.0[samples/s]
+2025-10-23 15:10:07 transreid.train INFO: Epoch[119] Iter[20/186] Loss: 0.013, Acc: 0.998, Base Lr: 4.34e-07
+2025-10-23 15:10:11 transreid.train INFO: Epoch[119] Iter[40/186] Loss: 0.023, Acc: 0.997, Base Lr: 4.34e-07
+2025-10-23 15:10:14 transreid.train INFO: Epoch[119] Iter[60/186] Loss: 0.019, Acc: 0.998, Base Lr: 4.34e-07
+2025-10-23 15:10:17 transreid.train INFO: Epoch[119] Iter[80/186] Loss: 0.016, Acc: 0.998, Base Lr: 4.34e-07
+2025-10-23 15:10:20 transreid.train INFO: Epoch[119] Iter[100/186] Loss: 0.016, Acc: 0.998, Base Lr: 4.34e-07
+2025-10-23 15:10:23 transreid.train INFO: Epoch[119] Iter[120/186] Loss: 0.015, Acc: 0.998, Base Lr: 4.34e-07
+2025-10-23 15:10:26 transreid.train INFO: Epoch[119] Iter[140/186] Loss: 0.014, Acc: 0.998, Base Lr: 4.34e-07
+2025-10-23 15:10:30 transreid.train INFO: Epoch[119] Iter[160/186] Loss: 0.013, Acc: 0.999, Base Lr: 4.34e-07
+2025-10-23 15:10:33 transreid.train INFO: Epoch[119] Iter[180/186] Loss: 0.013, Acc: 0.999, Base Lr: 4.34e-07
+2025-10-23 15:10:33 transreid.train INFO: Epoch 119 done. Time per epoch: 29.828[s] Speed: 392.6[samples/s]
+2025-10-23 15:10:37 transreid.train INFO: Epoch[120] Iter[20/186] Loss: 0.023, Acc: 0.996, Base Lr: 4.00e-07
+2025-10-23 15:10:41 transreid.train INFO: Epoch[120] Iter[40/186] Loss: 0.019, Acc: 0.997, Base Lr: 4.00e-07
+2025-10-23 15:10:44 transreid.train INFO: Epoch[120] Iter[60/186] Loss: 0.019, Acc: 0.997, Base Lr: 4.00e-07
+2025-10-23 15:10:47 transreid.train INFO: Epoch[120] Iter[80/186] Loss: 0.018, Acc: 0.997, Base Lr: 4.00e-07
+2025-10-23 15:10:51 transreid.train INFO: Epoch[120] Iter[100/186] Loss: 0.017, Acc: 0.998, Base Lr: 4.00e-07
+2025-10-23 15:10:54 transreid.train INFO: Epoch[120] Iter[120/186] Loss: 0.016, Acc: 0.998, Base Lr: 4.00e-07
+2025-10-23 15:10:57 transreid.train INFO: Epoch[120] Iter[140/186] Loss: 0.014, Acc: 0.998, Base Lr: 4.00e-07
+2025-10-23 15:11:00 transreid.train INFO: Epoch[120] Iter[160/186] Loss: 0.014, Acc: 0.999, Base Lr: 4.00e-07
+2025-10-23 15:11:03 transreid.train INFO: Epoch[120] Iter[180/186] Loss: 0.013, Acc: 0.999, Base Lr: 4.00e-07
+2025-10-23 15:11:04 transreid.train INFO: Epoch 120 done. Time per epoch: 30.296[s] Speed: 386.6[samples/s]
+2025-10-23 15:11:31 transreid.train INFO: Validation Results - Epoch: 120
+2025-10-23 15:11:31 transreid.train INFO: mAP: 89.2%
+2025-10-23 15:11:31 transreid.train INFO: CMC curve, Rank-1  :95.3%
+2025-10-23 15:11:31 transreid.train INFO: CMC curve, Rank-5  :98.5%
+2025-10-23 15:11:31 transreid.train INFO: CMC curve, Rank-10 :99.0%

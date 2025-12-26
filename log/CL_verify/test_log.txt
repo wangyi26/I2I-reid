@@ -1,0 +1,25 @@
+2025-12-06 10:13:51 transreid INFO: 
+==================== START CL EVALUATION ====================
+2025-12-06 10:13:51 transreid INFO: Evaluating on Task: MSMT17 ...
+2025-12-06 10:13:51 transreid INFO: Test Config: NECK_FEAT=before, RE_RANKING=False
+2025-12-06 10:13:51 transreid.check INFO: Dataset statistics:
+2025-12-06 10:13:51 transreid.check INFO:   ----------------------------------------
+2025-12-06 10:13:51 transreid.check INFO:   subset   | # ids | # images | # cameras
+2025-12-06 10:13:51 transreid.check INFO:   ----------------------------------------
+2025-12-06 10:13:51 transreid.check INFO:   train    |  1041 |    32621 |        15
+2025-12-06 10:13:51 transreid.check INFO:   query    |  3060 |    11659 |        15
+2025-12-06 10:13:51 transreid.check INFO:   gallery  |  3060 |    82161 |        15
+2025-12-06 10:13:51 transreid.check INFO:   ----------------------------------------
+2025-12-06 10:13:51 transreid INFO: Loaded 93820 images for testing.
+2025-12-06 10:13:51 transreid.test INFO: Enter inferencing
+2025-12-06 10:16:29 transreid.test INFO: Validation Results 
+2025-12-06 10:16:29 transreid.test INFO: mAP: 45.8%
+2025-12-06 10:16:29 transreid.test INFO: CMC curve, Rank-1  :69.4%
+2025-12-06 10:16:29 transreid.test INFO: CMC curve, Rank-5  :82.3%
+2025-12-06 10:16:29 transreid.test INFO: CMC curve, Rank-10 :86.3%
+2025-12-06 10:16:29 transreid INFO: Task [MSMT17] Result: Rank-1=69.4%, Rank-5=82.3%
+2025-12-06 10:16:29 transreid INFO: --------------------------------------------------
+2025-12-06 10:16:29 transreid INFO: Summary of Continual Learning Performance:
+2025-12-06 10:16:29 transreid INFO: MSMT17: Rank-1: 69.4%, Rank-5: 82.3%
+2025-12-06 10:16:29 transreid INFO: ============================================================
+

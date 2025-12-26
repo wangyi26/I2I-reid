@@ -1,0 +1,50 @@
+2025-12-26 06:23:07 transreid INFO: Loading CL Model from log_CL/ewc/vit_tiny/test/17-1501/CL_Step2_Market1501/Market1501_final.pth
+2025-12-26 06:23:07 transreid.check INFO: Dataset statistics:
+2025-12-26 06:23:07 transreid.check INFO:   ----------------------------------------
+2025-12-26 06:23:07 transreid.check INFO:   subset   | # ids | # images | # cameras
+2025-12-26 06:23:07 transreid.check INFO:   ----------------------------------------
+2025-12-26 06:23:07 transreid.check INFO:   train    |   751 |    12936 |         6
+2025-12-26 06:23:07 transreid.check INFO:   query    |   750 |     3368 |         6
+2025-12-26 06:23:07 transreid.check INFO:   gallery  |   751 |    15913 |         6
+2025-12-26 06:23:07 transreid.check INFO:   ----------------------------------------
+2025-12-26 06:23:12 transreid INFO: Start evaluating on detected tasks...
+2025-12-26 06:23:12 transreid INFO: Test Config: NECK_FEAT=before, RE_RANKING=False
+2025-12-26 06:23:12 transreid INFO: 
+[MSMT17] Loading config: configs/msmt17/vit_tiny.yml
+2025-12-26 06:23:12 transreid.check INFO: Dataset statistics:
+2025-12-26 06:23:12 transreid.check INFO:   ----------------------------------------
+2025-12-26 06:23:12 transreid.check INFO:   subset   | # ids | # images | # cameras
+2025-12-26 06:23:12 transreid.check INFO:   ----------------------------------------
+2025-12-26 06:23:12 transreid.check INFO:   train    |  1041 |    32621 |        15
+2025-12-26 06:23:12 transreid.check INFO:   query    |  3060 |    11659 |        15
+2025-12-26 06:23:12 transreid.check INFO:   gallery  |  3060 |    82161 |        15
+2025-12-26 06:23:12 transreid.check INFO:   ----------------------------------------
+2025-12-26 06:23:12 transreid INFO: [MSMT17] Test images: 93820
+2025-12-26 06:23:12 transreid.test INFO: Enter inferencing
+2025-12-26 06:26:51 transreid.test INFO: Validation Results 
+2025-12-26 06:26:51 transreid.test INFO: mAP: 25.1%
+2025-12-26 06:26:51 transreid.test INFO: CMC curve, Rank-1  :49.4%
+2025-12-26 06:26:51 transreid.test INFO: CMC curve, Rank-5  :64.6%
+2025-12-26 06:26:51 transreid.test INFO: CMC curve, Rank-10 :70.6%
+2025-12-26 06:26:51 transreid INFO: 
+[Market1501] Loading config: configs/market/vit_tiny.yml
+2025-12-26 06:26:51 transreid.check INFO: Dataset statistics:
+2025-12-26 06:26:51 transreid.check INFO:   ----------------------------------------
+2025-12-26 06:26:51 transreid.check INFO:   subset   | # ids | # images | # cameras
+2025-12-26 06:26:51 transreid.check INFO:   ----------------------------------------
+2025-12-26 06:26:51 transreid.check INFO:   train    |   751 |    12936 |         6
+2025-12-26 06:26:51 transreid.check INFO:   query    |   750 |     3368 |         6
+2025-12-26 06:26:51 transreid.check INFO:   gallery  |   751 |    15913 |         6
+2025-12-26 06:26:51 transreid.check INFO:   ----------------------------------------
+2025-12-26 06:26:51 transreid INFO: [Market1501] Test images: 19281
+2025-12-26 06:26:51 transreid.test INFO: Enter inferencing
+2025-12-26 06:27:07 transreid.test INFO: Validation Results 
+2025-12-26 06:27:07 transreid.test INFO: mAP: 79.0%
+2025-12-26 06:27:07 transreid.test INFO: CMC curve, Rank-1  :90.9%
+2025-12-26 06:27:07 transreid.test INFO: CMC curve, Rank-5  :97.0%
+2025-12-26 06:27:07 transreid.test INFO: CMC curve, Rank-10 :98.2%
+2025-12-26 06:27:07 transreid INFO: 
+==================== Final CL Benchmark Report ====================
+2025-12-26 06:27:07 transreid INFO: MSMT17         : Rank-1: 49.4%, Rank-5: 64.6%
+2025-12-26 06:27:07 transreid INFO: Market1501     : Rank-1: 90.9%, Rank-5: 97.0%
+2025-12-26 06:27:07 transreid INFO: =================================================================
